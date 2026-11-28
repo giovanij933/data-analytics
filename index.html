@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-vtbDO042/giDCdir93hkeyV4AKDZVdbSINpMjwkQBns=' 'sha256-/aahGJ6GbdsLi57Umb6t/7oDU/mJBPf+zpBeWrLd8iM=' https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/ https://cdn.jsdelivr.net/pyodide/v0.26.4/full/ 'wasm-unsafe-eval'; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-vtbDO042/giDCdir93hkeyV4AKDZVdbSINpMjwkQBns=' 'sha256-qT8JCoc2IsLx9UOrbDVqm5cA8X8Fl71T3jFG6KPseBc=' https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/ https://cdn.jsdelivr.net/pyodide/v0.26.4/full/ 'wasm-unsafe-eval'; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -2713,26 +2713,27 @@ Physical layer: double-click Meals → drag Checkins in
     SUM([Pnl]), SUM([Sleep]), AVG([Energy])
   → each measure is computed on its own table:
     built-in sample: 147 trades, $14,920, 317.5 h (46 check-ins), 2.61
-    apps' data:      586 trades, $48,800, 317.5 h (46 check-ins), 2.61
-    (TODAY has no sample, so with the apps' data the check-ins are still
-    the built-in ones, which cover only the last eight weeks or so)
+    apps' data:      about 655 trades, $65,000, 2,650 h (345 check-ins), 3.7
+    (the apps' samples run a year back from today, so their figures move
+    a little from one day to the next: they're rounded here)
 
 Physical layer (new workbook): drag trades onto the canvas →
   double-click it → drag checkins in → Inner, Day = Day → same table
     built-in sample: 113 trades, $12,375, 766.5 h, 2.58
-    apps' data:       66 trades,  $6,530, 476 h, 2.88
+    apps' data:      about 625 trades, $63,000, 4,800 h, 3.7
   Trades and P&L drop: the inner join removes every trade on a day
     without a check-in.
-  SUM([Sleep]) more than doubles: each check-in is copied onto every
-    trade of its day (while check-in days without trades are gone).
+  SUM([Sleep]) jumps (more than doubles on the built-in sample): each
+    check-in is copied onto every trade of its day, while check-in days
+    without trades are gone.
   AVG([Energy]) moves a little: each morning now counts once per trade,
     so busy trading days weigh more.
 
 Left join, trades on the left:
-  fixed: every trade is back (147 and $14,920; apps' data 586 and
-    $48,800), with empty check-in fields on days without a check-in
+  fixed: every trade is back (147 and $14,920; apps' data about 655
+    and $65,000), with empty check-in fields on days without a check-in
   not fixed: sleep is still repeated per trade (766.5 h; apps' data
-    476 h), energy is still weighted by trades (2.58; 2.88), and
+    about 4,800 h), energy is still weighted by trades (2.58; about 3.7), and
     check-in days without trades are still missing
 Only the relationship gets all four numbers right.`}},
 {id:'tab4',t:'tab',lv:2,title:'Calculated fields',
@@ -2901,7 +2902,7 @@ Reading it: days with trades but no check-in have no energy point, and
 check-in days without trades have no date on Trades' axis, so their
 energy is left out. On both datasets, days with a 1-2 check-in average
 clearly less P&L than days with a 4-5 (built-in sample: about 110 vs 730;
-apps' data: about -100 vs 300),
+apps' data: below 0 vs about 440),
 but many of them still finish green: a hint, not a rule.`}},
 {id:'tab15',t:'tab',lv:2,title:'Reference lines & trend lines',
  learn:['The <b>Analytics</b> pane (the tab next to Data) holds ready-made items you drag onto the view, among them Constant Line, Average Line, Median with Quartiles, Box Plot, Totals, Trend Line and Forecast, plus custom Reference Line, Reference Band and Distribution Band. Drag a line and drop zones appear: <b>Table</b>, <b>Pane</b> or <b>Cell</b>. That is the scope: one line for the whole view, one per pane (each [Contract] row, say) or one per cell. Right-click a line → Edit to change it later.','A reference line is computed from the <b>marks</b> in the view, not the raw rows. On daily SUM([Pnl]) bars an Average Line is the mean of the bars: your average trading day, not your average trade (a day with four trades counts once, as their total). Days with no trades are not zeros; they have no bar, so they don&rsquo;t count. Put [Contract] on Rows and even the Table average moves, because each mark is now one contract on one day; switch the scope to Per Pane for one average per contract.','A <b>Trend Line</b> (Linear, Logarithmic, Exponential, Polynomial or Power) needs numbers or dates on both axes, so use continuous DAY([Day]), not text headers. By default it draws one trend per colour (“Allow a trend line per color” in its options). Right-click it → <b>Describe Trend Line</b> for the equation, R-Squared (how much of the variation the line explains) and the p-value: above 0.05, the slope could well be noise.'],
@@ -3066,7 +3067,7 @@ and matched to the primary's rows (a left join of aggregates), so the
 primary decides which days exist. Both datasets have days of each kind:
   built-in sample: 44 trade days, 46 check-in days; 11 trade days have no
   check-in (only in sheet 1), 13 check-in days have no trades (only in sheet 2)
-  apps' data: 226 trade days, 46 check-in days; 195 only in sheet 1, 15 only in sheet 2
+  apps' data: about 227 trade days, 345 check-in days; under 10 only in sheet 1, about 125 only in sheet 2
 vs a relationship ("Relationships vs joins"): both tables sit in one data
 source and no source is primary; blend only when the sources can't be modelled together.`}},
 {id:'tab5',t:'tab',lv:3,title:'LOD expressions: FIXED',
