@@ -3774,7 +3774,16 @@ const obj=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
 const list=v=>(Array.isArray(v)?v:[]).filter(x=>obj(x)&&isFinite(Date.parse(x.time)));
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return Array.isArray(d)?list(v):obj(v)?v:d}catch{return d}};
 const fixS=a=>list(a).map(s=>({...s,min:+s.min||0,lessons:Array.isArray(s.lessons)?s.lessons:[],tracks:Array.isArray(s.tracks)?s.tracks:[]}));
-const tidy=()=>{for(const id in progress)if(!obj(progress[id]))delete progress[id];settings.goal=+settings.goal>0?+settings.goal:30;settings.focus=+settings.focus>=0?+settings.focus:25};
+// a restored file or a synced copy can hold anything, and the pages put a lesson's counts and a pinned video's start
+// straight into markup: a count that's text, or a start with quotes in it, could carry HTML into the page (and run a
+// script there, which could read every app's data). So counts are whole numbers, a video is an 11-character YouTube id
+// and a start in seconds, and a draft is text
+const cnt=v=>{v=+v;return Number.isFinite(v)&&v>=0?Math.round(v):0};
+const tidy=()=>{for(const id in progress){const p=progress[id];if(!obj(p)){delete progress[id];continue}
+    for(const k of ['att','hint','rev','xp'])p[k]=cnt(p[k]);p.done=!!p.done;p.first=!!p.first;p.date=typeof p.date==='string'&&/^\d{4}-\d\d-\d\d$/.test(p.date)?p.date:null}
+  for(const id in videos){const v=videos[id];if(obj(v)&&typeof v.id==='string'&&/^[\w-]{11}$/.test(v.id))videos[id]={id:v.id,start:cnt(v.start)};else delete videos[id]}
+  for(const id in drafts)if(typeof drafts[id]!=='string')delete drafts[id];
+  settings.goal=+settings.goal>0?+settings.goal:30;settings.focus=+settings.focus>=0?+settings.focus:25};
 let progress=load(K.p,{}),events=load(K.e,[]),sessions=fixS(load(K.s,[])),drafts=load(K.d,{}),videos=load(K.v,{}),settings=Object.assign({goal:30,focus:25,last:null},load(K.c,{}));tidy();
 // a plan saved before its steps named their lesson l (they called it id)
 settings.plan?.items?.forEach?.(x=>{if(x&&typeof x.id==='string'&&!x.l){x.l=x.id;delete x.id}});
