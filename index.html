@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-vtbDO042/giDCdir93hkeyV4AKDZVdbSINpMjwkQBns=' 'sha256-qT8JCoc2IsLx9UOrbDVqm5cA8X8Fl71T3jFG6KPseBc=' https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/ https://cdn.jsdelivr.net/pyodide/v0.26.4/full/ 'wasm-unsafe-eval'; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-vtbDO042/giDCdir93hkeyV4AKDZVdbSINpMjwkQBns=' 'sha256-fks21rHuO+mEcITE8er5LIhMB33COCn+n5JZB9cSduQ=' https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/ https://cdn.jsdelivr.net/pyodide/v0.26.4/full/ 'wasm-unsafe-eval'; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -2549,7 +2549,8 @@ Three measure pills on Columns → three bar charts side by side
 Most logged: Weighted on both datasets (62 entries on the built-in
   sample, about 750 on the apps' data, a year of workouts).
 Hardest per entry: Weighted on the sample (about 8.0, with Bodyweight
-  7.9 just behind); on the apps' data the two are level (both about 7.8).
+  7.9 just behind); on the apps' data the two are level (both about 7.8,
+  Bodyweight a shade ahead).
 Cardio logs minutes, not sets: its Sets are NULL and SUM skips NULLs,
   so that bar is empty. On the apps' data Stretch has no RPE either,
   so its AVG([Rpe]) bar is empty too.
@@ -2720,7 +2721,7 @@ Physical layer: double-click Meals → drag Checkins in
 Physical layer (new workbook): drag trades onto the canvas →
   double-click it → drag checkins in → Inner, Day = Day → same table
     built-in sample: 113 trades, $12,375, 766.5 h, 2.58
-    apps' data:      about 625 trades, $63,000, 4,800 h, 3.7
+    apps' data:      about 620 trades, $62,000, 4,750 h, 3.7
   Trades and P&L drop: the inner join removes every trade on a day
     without a check-in.
   SUM([Sleep]) jumps (more than doubles on the built-in sample): each
@@ -2733,7 +2734,7 @@ Left join, trades on the left:
   fixed: every trade is back (147 and $14,920; apps' data about 655
     and $65,000), with empty check-in fields on days without a check-in
   not fixed: sleep is still repeated per trade (766.5 h; apps' data
-    about 4,800 h), energy is still weighted by trades (2.58; about 3.7), and
+    about 4,750 h), energy is still weighted by trades (2.58; about 3.7), and
     check-in days without trades are still missing
 Only the relationship gets all four numbers right.`}},
 {id:'tab4',t:'tab',lv:2,title:'Calculated fields',
@@ -2840,23 +2841,27 @@ skipped, so it counts as neither a win nor a loss.
 
 Best profit factor: above 1 means the contract won more than it lost.
 Built-in sample: NQZ6 leads (about 2.1) and GCZ6 sits below 1 (about
-0.67). Apps' data: a year of front months, so 17 contracts (NQZ5, NQH6,
-NQM6 ... GCZ6); GCZ5 leads (about 6.9, on only 8 trades), and of the
-busiest ones NQM6 makes about 1.6 while NQH6 sits below 1 (about 0.84).
+0.67). Apps' data: a year of front months, so 16 or 17 contracts (each
+quarter's NQ, ES and GC). The top profit factor (above 5) belongs to a
+thin contract with fewer than 25 trades, the busiest contract (about
+100 trades) sits near 1, and two or three sit below 1. A ratio from a
+handful of trades says little.
 Payoff ratio: on the built-in sample every win is +895 and every loss
 -305, so it is 895 / 305 = 2.93, except that ESZ6 and GCZ6 also have -5
 trades: they count as losses, shrink the average loss and push the ratio
 up (ESZ6 about 4.2, GCZ6 3.1, NQZ6 2.93). On the apps' data wins and
 losses come in many sizes (2R and 3R targets, early exits, stops that
-slip, scratches), so each contract has its own ratio, from about 1.7
-(NQH6) to 4.2 (GCZ5).
+slip, scratches), so each contract has its own ratio: most between 0.75
+and 1.25, none above 2. Their average win is about the size of their
+average loss, so what makes them money is how often they win.
 
 $ per minute: SUM / SUM is the dollars the contract made per minute in
 the market. AVG([Pnl] / [Minutes]) is the average trade's own rate, so a
 -305 stop-out after a few minutes (about -50 a minute) weighs as much
 as a 25-minute winner (about +36 a minute). On the built-in sample it
 is negative for every contract, even the ones that made money, and on
-the apps' data for all but GCZ5: a different question.
+the apps' data for most contracts, most of which made money too: a
+different question.
 
 Empty cells: a contract with no losing trade loses its profit factor
 and its payoff ratio. Both denominators aggregate no values, so they
@@ -2902,7 +2907,7 @@ Reading it: days with trades but no check-in have no energy point, and
 check-in days without trades have no date on Trades' axis, so their
 energy is left out. On both datasets, days with a 1-2 check-in average
 clearly less P&L than days with a 4-5 (built-in sample: about 110 vs 730;
-apps' data: below 0 vs about 440),
+apps' data: about break-even vs about 440),
 but many of them still finish green: a hint, not a rule.`}},
 {id:'tab15',t:'tab',lv:2,title:'Reference lines & trend lines',
  learn:['The <b>Analytics</b> pane (the tab next to Data) holds ready-made items you drag onto the view, among them Constant Line, Average Line, Median with Quartiles, Box Plot, Totals, Trend Line and Forecast, plus custom Reference Line, Reference Band and Distribution Band. Drag a line and drop zones appear: <b>Table</b>, <b>Pane</b> or <b>Cell</b>. That is the scope: one line for the whole view, one per pane (each [Contract] row, say) or one per cell. Right-click a line → Edit to change it later.','A reference line is computed from the <b>marks</b> in the view, not the raw rows. On daily SUM([Pnl]) bars an Average Line is the mean of the bars: your average trading day, not your average trade (a day with four trades counts once, as their total). Days with no trades are not zeros; they have no bar, so they don&rsquo;t count. Put [Contract] on Rows and even the Table average moves, because each mark is now one contract on one day; switch the scope to Per Pane for one average per contract.','A <b>Trend Line</b> (Linear, Logarithmic, Exponential, Polynomial or Power) needs numbers or dates on both axes, so use continuous DAY([Day]), not text headers. By default it draws one trend per colour (“Allow a trend line per color” in its options). Right-click it → <b>Describe Trend Line</b> for the equation, R-Squared (how much of the variation the line explains) and the p-value: above 0.05, the slope could well be noise.'],
@@ -2929,13 +2934,13 @@ Rows: + [Practice]                   one pane per practice
       not your average meal: each bar adds up all of that day's meals,
       while AVG([Kcal]) would average the meals one by one.
       Built-in sample: about 2,441 a day, just above the target, against
-      about 876 a meal. Apps' data: about 2,520 a day (above it) and 728.
+      about 876 a meal. Apps' data: about 2,510 a day (above it) and about 740.
     Rows: [Kind] → one pane per kind. Each mark is now one kind on one
       day, so the Table average averages kind-days and drops (built-in
-      sample: about 2,441 → 1,577; apps' data: 2,520 → 1,387).
+      sample: about 2,441 → 1,577; apps' data: about 2,510 → 1,390).
     Right-click the average line → Edit → Scope: Per Pane
     → one line per kind, over the days you ate it: bowls about 2,333 a
-      day and snacks about 197 on the sample (apps' data: 2,127 and 527,
+      day and snacks about 197 on the sample (apps' data: about 2,150 and 500,
       since every food that isn't a bowl counts as a snack here, dinners
       out included).
 
@@ -3031,7 +3036,7 @@ Analytics pane → Reference Line → drop on Table → Value: [Daily target]
 Calc [Hit target] = SUM([Selected metric]) >= [Daily target]  → Color
 Metric = Protein, target 120: the line moves to 120 and the colours recompute.
 Count the True bars: 13 of 42 days on the built-in sample (one day lands
-exactly on 120 and counts, because the calc uses >=), about 200 of 349 on
+exactly on 120 and counts, because the calc uses >=), about 200 of 350 on
 the apps' data. The target is one number,
 so set it again when you switch metric (2400 means nothing for grams).
 Filters never change either parameter: only the viewer (or an action) does.`}},
@@ -3067,7 +3072,7 @@ and matched to the primary's rows (a left join of aggregates), so the
 primary decides which days exist. Both datasets have days of each kind:
   built-in sample: 44 trade days, 46 check-in days; 11 trade days have no
   check-in (only in sheet 1), 13 check-in days have no trades (only in sheet 2)
-  apps' data: about 227 trade days, 345 check-in days; under 10 only in sheet 1, about 125 only in sheet 2
+  apps' data: about 227 trade days, about 345 check-in days; about 10 only in sheet 1, about 125 only in sheet 2
 vs a relationship ("Relationships vs joins"): both tables sit in one data
 source and no source is primary; blend only when the sources can't be modelled together.`}},
 {id:'tab5',t:'tab',lv:3,title:'LOD expressions: FIXED',
@@ -3102,8 +3107,9 @@ source and no source is primary; blend only when the sources can't be modelled t
       AVG([Pnl])                     average per trade
     Built-in sample: 27 green days (92 trades, 3.4 a day, +269 a trade),
       17 red days (55 trades, 3.2 a day, -179 a trade).
-    Apps' data: 118 green days (306 trades, 2.6 a day, +363 a trade),
-      108 red (280 trades, 2.6 a day, -223 a trade).
+    Apps' data: about 155 green days (about 450 trades, 2.9 a day, about
+      +210 a trade), about 70 red (about 205 trades, 2.9 a day, about
+      -140 a trade).
     About the same number of trades either way: these logs show no
     over-trading on red days.
 
@@ -3112,19 +3118,19 @@ source and no source is primary; blend only when the sources can't be modelled t
     Columns: [Trades that day] · Rows: COUNTD([Day]) · Color: [Day type]
     Built-in sample: 2 to 5 trades a day (no 1-trade days); 2-trade days
       are the tallest bar (16, half of them red).
-    Apps' data: 1 to 8 trades a day, 2 most often (79 days); the 6- to
-      8-trade days come from the spring drawdown, and most of them are red.
+    Apps' data: 1 to 8 trades a day, 3 most often (about 95 days); days
+      with 6 or more are rare (about 7).
 
 (4) [Contract] = NQZ6 as an ordinary filter: no day changes type. FIXED runs
     before dimension filters, so the label still comes from all three
     contracts; only the other contracts' rows leave the view (built-in
     sample: 40 days with an NQZ6 trade, 25 green and 15 red; apps' data,
-    where NQZ6 is the front month only since September: 28 days, 13 green
-    and 15 red).
+    where NQZ6 is the front month only since September: about 50 days,
+    most of them green).
     Right-click the filter → Add to Context (the pill turns grey). The
     context runs before FIXED, so [Day P&L] becomes the day's NQZ6 P&L and
     some days flip: 7 on the built-in sample (3 green → red, 4 red → green),
-    5 on the apps' data. Use context when the question is "how did NQZ6 do
+    about 10 on the apps' data. Use context when the question is "how did NQZ6 do
     that day", not "how did the whole day go".`}},
 {id:'tab19',t:'tab',lv:3,title:'LOD expressions: INCLUDE & EXCLUDE',
  learn:['A FIXED LOD (<i>LOD expressions: FIXED</i>) ignores the view. <b>INCLUDE</b> and <b>EXCLUDE</b> are relative to it. INCLUDE adds a dimension to the view’s grain for the inner aggregate, and an outer aggregation rolls the result back up to the marks: with [Kind] on Rows, <code>AVG({ INCLUDE [Day] : SUM([Kcal]) })</code> totals kcal per kind and day, then averages those days, giving the kcal per day you ate that kind, where <code>AVG([Kcal])</code> is per meal.','<b>EXCLUDE</b> removes a dimension from the grain: <code>{ EXCLUDE [Kind] : SUM([Kcal]) }</code> is the total across all kinds, on every kind’s mark. Wrap it in MIN (one value per mark) for a share of the parent: <code>SUM([Kcal]) / MIN({ EXCLUDE [Kind] : SUM([Kcal]) })</code>. It is an ordinary measure computed in the query, so you can reuse it in further calcs. The next lesson, <i>Table calculations</i>, gets the same share from TOTAL(), computed afterwards on the marks in the view.','Gotchas: (1) both run <i>after</i> dimension filters, so a [Day] filter changes them, while FIXED runs before them and ignores it unless the filter is in context. (2) The outer aggregation matters: SUM of an INCLUDE that sums just adds the days back up to plain SUM([Kcal]); AVG gives the per-day figure. (3) EXCLUDE of a dimension that isn’t in the view changes nothing.'],
@@ -3223,7 +3229,7 @@ Set: right-click [Exercise] → Create → Set → Top tab
 [Exercise or Other] = IF [Top exercises] THEN [Exercise] ELSE "Other" END
 Rows: [Exercise or Other] · Columns: SUM([Volume]) · Color: [Top exercises]
   sort descending: Leg Press is your top exercise on both datasets (on the
-  apps' data the Other bar, 33 exercises together, is bigger still)
+  apps' data the Other bar, over 30 exercises together, is bigger still)
 Group: right-click [Exercise] → Create → Group → select members → Group
   Push (Bench Press, Overhead Press, Triceps Pushdown…), Pull (Deadlift,
   Barbell Row, Pull-up…), Legs (Leg Press, Back Squat, Romanian Deadlift…)
@@ -3237,7 +3243,8 @@ New exercise: the set recomputes (a heavy one can enter the top N, and N
   Built-in sample: Deadlift keeps its own bar although Triceps Pushdown (in
   Other) lifted more in October. Right-click the filter → Add to
   Context and the set ranks October only: Triceps Pushdown comes in, Deadlift
-  goes to Other. (On the apps' data the top 5 is the same either way.)`}},
+  goes to Other. (On the apps' data at most one place changes, and on
+  many days none.)`}},
 {id:'tab7',t:'tab',lv:4,title:'Order of operations & context filters',
  learn:['Tableau runs filters and calculations in a fixed order, each step seeing only the rows earlier steps kept: extract filters → data source filters → <b>context filters</b> → sets, conditional and Top N filters, FIXED LODs → ordinary <b>dimension filters</b> → INCLUDE/EXCLUDE LODs → <b>measure filters</b> → table calcs → table-calc filters. A filter changes what comes after it, never what comes before. Conditional and Top N filters are the Condition and Top tabs of a dimension filter, so they run before your other dimension filters.','That order explains most “my Top N is wrong” bugs. On <b>mind</b>, a Top 2 by SUM([Minutes]) on [Technique] plus [Practice] = Breathwork gives an <i>empty</i> view: the top two are picked from all sessions (neither is Breathwork), then the Breathwork filter removes them. Right-click the [Practice] pill → <b>Add to Context</b>: it turns grey, moves to the top of the shelf and is computed first, so Top N, sets and FIXED see only Breathwork. Data source and extract filters run earlier still, on every sheet.','Gotchas: (1) context works both ways. A [Day] range in context turns <code>{ FIXED [Exercise] : MAX([Load]) }</code> into your best load within that range, not your all-time best, so promote only filters those steps should obey. (2) Measure filters run after Top N: SUM([Minutes]) at least 30 can drop one of your top two, and nothing refills the list. (3) Every filter so far runs before table calcs, so RANK and TOTAL() recompute on what survives; the next lesson, <i>Filtering without breaking table calcs</i>, hides marks instead.'],
  ex:R`Order, first → last
@@ -3266,14 +3273,16 @@ Step 4 holds FIXED and sets as well:
  quiz:{q:'A trades sheet has a Top N filter on [Day], a computed set on [Contract], a FIXED LOD, an INCLUDE LOD, a measure filter and a RANK table calc. You add an ordinary <b>[Side] = Long</b> filter. Which of them still count Short trades too, until you add [Side] to context?',o:['The measure filter and the RANK, which come after the aggregation','The INCLUDE LOD and the measure filter, which follow the view’s grain','The Top N filter, the set and the FIXED LOD','None of them: an ordinary filter applies to every step alike'],a:2,why:'Ordinary dimension filters such as [Side] run after the step that holds sets, conditional and Top N filters and FIXED LODs, so those three are still computed on all trades, Short included. Context filters run before that step, which is why Add to Context fixes them. INCLUDE and EXCLUDE LODs, measure filters and table calcs all come after the dimension filters, so they already see only Long trades.'},
  prac:{task:'On <b>meals</b>, build a table of your <b>top 3 snacks</b> by total kcal: [Name] on Rows, SUM([Kcal]) on Text, a [Kind] = snack filter and a Top 3 by SUM([Kcal]) filter on [Name]. (1) Why is it empty at first, and which one change fixes it? (2) Add a column <b>[Share]</b> = <code>SUM([Kcal]) / MIN({ FIXED : SUM([Kcal]) })</code>, formatted as a %: a share of what, before and after your fix (remove the Top N for a moment to see the before)? (3) Add a measure filter, SUM([Kcal]) at least 1,000: how many rows are left, and why does no fourth snack move up? (4) With your fix in place, number your filters and the FIXED in the order Tableau runs them.',sol:R`(1) Top N filters (step 4) run before ordinary dimension filters (step 5).
     The top 3 meals by kcal are picked from all meals: three bowls (Eggs,
-    Steak and Salmon on the built-in sample; Eggs, Salmon and Steak on
-    the apps' data). Then [Kind] = snack removes all three.
+    Steak and Salmon on the built-in sample; Eggs, Salmon and a third
+    bowl on the apps' data). Then [Kind] = snack removes all three.
     Fix: right-click the [Kind] filter → Add to Context (it turns grey).
     Step 3 now keeps only snacks, so the Top 3 is picked among them:
       built-in sample: Almonds (1 oz) 1,476 · Protein shake 1,120 · Apple 760
-      apps' data:      Protein shake 22,240 · Burger and fries 17,550 ·
-                       Peanut butter toast 13,050 (a dinner out counts as a
-                       snack here: every food that isn't a bowl does)
+      apps' data:      Protein shake about 22,000, then two foods you
+                       have less often but bigger (Burger and fries, Peanut
+                       butter toast, a Steak dinner: which two depends on
+                       the day). A dinner out counts as a snack here:
+                       every food that isn't a bowl does
 
 (2) { FIXED : SUM([Kcal]) } has no dimension: one grand total, computed in
     step 4, after context and before dimension filters. MIN() because an
@@ -3282,9 +3291,9 @@ Step 4 holds FIXED and sets as well:
     a sliver (Almonds about 1.4% on the built-in sample, Protein shake
     about 2.5% on the apps' data).
     [Kind] in context: the total of your snacks (4,541 kcal on the sample,
-    154,299 on the apps' data): Almonds 32.5%, Protein shake 24.7%, Apple
-    16.7% (apps' data: Protein shake 14.4%, Burger and fries 11.4%,
-    Peanut butter toast 8.5%).
+    about 145,000 on the apps' data): Almonds 32.5%, Protein shake 24.7%,
+    Apple 16.7% (apps' data: Protein shake about 16%, the next two under
+    12% each).
 
 (3) Measure filters run in step 7, after the Top 3 was picked in step 4.
     Built-in sample: Apple (under 1,000 kcal) drops out and nothing refills
@@ -4110,12 +4119,14 @@ function sdone(P){
 // TODAY's plan card: today's session as START offers it, or the one under way, or done
 function planRows(){
   const P=tp(),it=(P||planFor()).items;if(!it.length)return[];
-  const L=it.find(x=>x.k==='l'),l=L&&LM[L.l],n=nrv(it),m=it.reduce((a,x)=>a+(+x.m||0),0),clip=(s,k)=>s.length>k?s.slice(0,k-1).trim()+'…':s,tail=` · ~${m} min`,E=P?.done&&sdone(P);
+  const L=it.find(x=>x.k==='l'),l=L&&LM[L.l],n=nrv(it),m=it.reduce((a,x)=>a+(+x.m||0),0),clip=(s,k)=>{if(s.length<=k)return s;const c=s.slice(0,k-1),w=c.lastIndexOf(' ');return (w>k*.6?c.slice(0,w):c).replace(/[\s·:,—-]+$/,'')+'…'},tail=` · ~${m} min`,E=P?.done&&sdone(P);
   const sub=E?`${E.ok?'Done ✓':'Ended'} · ${E.t}`:P?.more?`Another session under way: ${P.i} of ${it.length}`:P?`${P.i} of ${it.length} done${tail}`
     :l?(n?`+ ${pls(n,'review')}`:sessions.length||events.length?LV[l.lv]:'First lesson')+tail:clip(it.map(x=>LM[x.l].title).join(' · '),64-tail.length)+tail;
   // art: the lesson's picture (or the first review's), for TODAY's plan (concepts.js)
   const al=l||LM[it[0]?.l];
-  return[{title:clip(l?`${TR[l.t].n} · ${l.title}`:pls(n,'review'),28),sub:clip(sub,64),act:'startnext',done:!!(E&&E.any||P?.more),art:al&&window.CPG?.art(al.id)||undefined}];
+  // the whole lesson title (the longest is 48 characters, two lines on a phone): cut at 28 it read "SAS · FIRST. and
+  // LAST.: BY…" for 70 of the 96 lessons. Anything longer is cut at a word, never inside one
+  return[{title:clip(l?`${TR[l.t].n} · ${l.title}`:pls(n,'review'),60),sub:clip(sub,64),act:'startnext',done:!!(E&&E.any||P?.more),art:al&&window.CPG?.art(al.id)||undefined}];
 }
 function continueHTML(){
   const P=tp(),Q=P&&!P.done?P:planFor(),L=Q.items.find(x=>x.k==='l'),rec=L?LM[L.l]:recommend(),D=dueList(),nd=nextDue(),n=nrv(Q.items),E=P?.done&&sdone(P);
