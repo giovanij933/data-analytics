@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-vtbDO042/giDCdir93hkeyV4AKDZVdbSINpMjwkQBns=' 'sha256-fks21rHuO+mEcITE8er5LIhMB33COCn+n5JZB9cSduQ=' https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/ https://cdn.jsdelivr.net/pyodide/v0.26.4/full/ 'wasm-unsafe-eval'; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-vtbDO042/giDCdir93hkeyV4AKDZVdbSINpMjwkQBns=' 'sha256-STrQKRvga4r2lf6Km8CYm7DqpF2U8PfD7vtkJ1x1ksw=' https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/ https://cdn.jsdelivr.net/pyodide/v0.26.4/full/ 'wasm-unsafe-eval'; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -111,7 +111,7 @@ body ::selection{background:var(--accent);color:var(--on-accent)}
 .ev h4:first-of-type{border:0;padding-top:0;margin-top:0}
 .er{display:flex;align-items:center;padding:5px 0;gap:2px}
 .er span{flex:1}.er b{margin-right:8px;text-align:right;font-weight:600}
-.q{width:12px;height:12px;border:1px solid var(--line2);font-size:8px;display:inline-flex;align-items:center;justify-content:center;color:var(--mu);font-style:normal;flex:none;cursor:help}
+.q{width:14px;height:14px;border:1px solid var(--line2);font-size:10px;display:inline-flex;align-items:center;justify-content:center;color:var(--mu);font-style:normal;flex:none;cursor:help}
 hr{border:0;border-top:1px solid var(--line);margin:4px 0 8px}
 
 /* cross-filters: anything with .pick narrows every card and the log; the filters show as chips under the bar */
@@ -178,7 +178,7 @@ td .acts button:hover{border-color:var(--accent);color:var(--accent-text)}
 /* daily review: a script to read top to bottom (as in JOURNAL) */
 .box.rvd{max-width:680px}
 .rvh{display:flex;align-items:center;gap:8px;margin-bottom:6px}.rvh h3{margin:0;flex:1}.rvh .btn{min-width:33px;justify-content:center}
-.rv{border-top:1px solid var(--line);padding:14px 0 4px;font-size:13.5px;line-height:1.7}
+.rv{border-top:1px solid var(--line);padding:14px 0 4px;font-size:14px;line-height:1.7}
 .rv h4{margin:0 0 6px;font-size:12px;font-weight:500;color:var(--mu)}
 .rv p{margin:0 0 8px}.rv b{font-weight:600}
 .rv ol,.rv ul{margin:0 0 8px;padding-left:22px}.rv li{margin:0 0 6px}.rv li::marker{color:var(--mu)}
@@ -241,7 +241,7 @@ pre{background:var(--bg);border:1px solid var(--line);padding:12px 14px;overflow
 .stime{font-size:13px;font-weight:600;color:var(--text-primary);min-width:52px}
 .lvb{padding:18px 0 40px}
 .lvb h2{font-size:18px;font-weight:600;letter-spacing:.02em;margin:6px 0 12px}
-.lvb p.learn{font-size:13.5px;line-height:1.65;margin-bottom:10px}
+.lvb p.learn{font-size:14px;line-height:1.65;margin-bottom:10px}
 /* code inside a sentence: the lesson's own font and size (a bare code tag falls back to the browser's smaller monospace) */
 .lvb code{font-family:var(--ui-mono);font-size:.92em;background:var(--border-soft);padding:0 .25em;border-radius:3px}
 .task{background:var(--card);border:1px solid var(--line);border-left:2px solid var(--info);padding:12px 14px;line-height:1.6;margin-top:18px}
@@ -290,7 +290,7 @@ pre{background:var(--bg);border:1px solid var(--line);padding:12px 14px;overflow
 .cp-fig{margin:4px 0 14px;display:flex;justify-content:center}.cp-pic{display:flex;justify-content:center;margin:4px 0 18px}
 .cp-l{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14px;line-height:1.45}
 .cp-l dt{padding-top:2px;color:var(--text-secondary);font-size:12px}.cp-l dd{margin:0;color:var(--text-primary);min-width:0}
-.cp-l code{font-family:var(--ui-mono,ui-monospace,monospace);font-size:12.5px;overflow-wrap:anywhere}
+.cp-l code{font-family:var(--ui-mono,ui-monospace,monospace);font-size:12px;overflow-wrap:anywhere}
 #gd{color:var(--tx);padding:20px;width:min(560px,calc(100vw - 24px))}#gd h3{margin:0 0 14px;font-size:13px;letter-spacing:.06em;color:var(--text-primary)}
 #gd .fa2{display:flex;margin-top:18px}.li .cp-mini{width:44px}.li .cp-mini .cp-svg{width:44px}
 .sdots{display:inline-flex;gap:4px;margin-left:8px;vertical-align:0}
@@ -3995,13 +3995,8 @@ function stats(V=view()){
 /* ================= svg charts ================= */
 // segment colours: g = the measure (accent), v = positive (success), r = error, a = warninging, b = secondary, n = neutral
 const ARC='M60 10a50 50 0 1 1 0 100a50 50 0 1 1 0-100';
-function gauge(segs,text){
-  const col={g:'var(--accent)',r:'var(--error)',a:'var(--warning)',b:'var(--info)',n:'var(--secondary)',v:'var(--success)'};
-  let off=0;
-  // a segment can carry a cross-filter (x = 'key:value') and a tooltip: click it to filter; it stays bright, the others dim
-  const arcs=segs.filter(([f])=>f>0).map(([f,c,x,t])=>{f=Math.min(f,1-off);const a=`<path${x?` class="pick${xoff(x)?' off':''}" data-act="xf" data-v="${x}"`:''} d="${ARC}" style="stroke:${col[c]}" pathLength="100" stroke-dasharray="${(f*100).toFixed(2)} 100" stroke-dashoffset="${(-off*100).toFixed(2)}">${t?`<title>${esc(t)}</title>`:''}</path>`;off+=f;return a}).join('');
-  return`<svg class="gauge" viewBox="0 0 120 120"><path d="${ARC}" style="stroke:var(--track)"/>${arcs}<text x="60" y="68" text-anchor="middle"${String(text).length>6?' class="sm"':''}>${text}</text></svg>`;
-}
+// a segment can carry a cross-filter (x = 'key:value'): click it to filter; it stays bright, the others dim
+function gauge(segs,text){return UI.gauge(segs,text,{off:xoff,attr:'data-act'})}
 function smooth(pts){
   let d=`M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
   for(let i=0;i<pts.length-1;i++){
