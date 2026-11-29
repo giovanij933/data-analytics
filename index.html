@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-vtbDO042/giDCdir93hkeyV4AKDZVdbSINpMjwkQBns=' 'sha256-pdfnJyNj8kCOQBTckaTIMefLuv4UN/gtrIuOuv8kMXo=' https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/ https://cdn.jsdelivr.net/pyodide/v0.26.4/full/ 'wasm-unsafe-eval'; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-vtbDO042/giDCdir93hkeyV4AKDZVdbSINpMjwkQBns=' 'sha256-ZqoC9hkywRsBEeN29k1MgBK0La5kVXCK4AUEP/Hl6d8=' https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/ https://cdn.jsdelivr.net/pyodide/v0.26.4/full/ 'wasm-unsafe-eval'; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -3996,7 +3996,7 @@ function stats(V=view()){
 // segment colours: g = the measure (accent), v = positive (success), r = error, a = warninging, b = secondary, n = neutral
 const ARC='M60 10a50 50 0 1 1 0 100a50 50 0 1 1 0-100';
 // a segment can carry a cross-filter (x = 'key:value'): click it to filter; it stays bright, the others dim
-function gauge(segs,text){return UI.gauge(segs,text,{off:xoff,attr:'data-act'})}
+function gauge(segs,text,cap){return UI.gauge(segs,text,{off:xoff,attr:'data-act',cap})}
 function smooth(pts){
   let d=`M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
   for(let i=0;i<pts.length-1;i++){
@@ -4147,16 +4147,16 @@ function topCards(st,F){
   const XL=(S.track==='all'?LESSONS:tLessons(S.track)).filter(l=>VT.lk(l.id)),X=xpOf(XL),mx=XL.reduce((s,l)=>s+Math.round(XPL[l.lv]*1.5),0)||1;
   return`<div class="grid g4">
   <div class="card"><div class="bd"><h3>Course progress</h3><div class="lbl">Lessons completed (all time)</div><div class="big">${d} / ${ls.length}</div>
-    ${gauge([[ls.length?d/ls.length:0,'v',null,`Completed: ${d} of ${ls.length} lessons`]],pct(d,ls.length))}
+    ${gauge([[ls.length?d/ls.length:0,'v',null,`Completed: ${d} of ${ls.length} lessons`]],pct(d,ls.length),'complete')}
     ${[1,2,3,4].map(v=>lr(lvd(v),LV[v],lvc(v),'',`lv:${v}`)).join('')}</div>${F}</div>
-  <div class="card"><div class="bd"><h3>Accuracy</h3><div class="lbl">First-try completions in range</div><div class="big ${D&&fr>=.6?'grn':''}">${D?pct(sa.first,D):'—'}</div>
-    ${gauge(D?[[fr,'v','first:y',`First try: ${sa.first} lesson${sa.first===1?'':'s'}`],[1-fr,'r','first:n',`Needed more tries: ${D-sa.first}`]]:[],D?pct(sa.first,D):'—')}
+  <div class="card"><div class="bd"><h3>Accuracy</h3><div class="lbl">First-try completions in range</div><div class="big ${D&&fr>=.6?'grn':''}">${D?`${sa.first} / ${D}`:'—'}</div>
+    ${gauge(D?[[fr,'v','first:y',`First try: ${sa.first} lesson${sa.first===1?'':'s'}`],[1-fr,'r','first:n',`Needed more tries: ${D-sa.first}`]]:[],D?pct(sa.first,D):'—','first try')}
     ${lr('var(--g)','First try (no hint/solution)',sa.first,'','first:y')}${lr('var(--r)','Needed more tries',D-sa.first,'','first:n')}${lr('var(--border)','Help used',`${sa.hints} hint${sa.hints===1?'':'s'} · ${sa.revs} solution${sa.revs===1?'':'s'}`)}</div>${F}</div>
   <div class="card"><div class="bd"><h3>Study time</h3><div class="lbl">Avg minutes / day</div><div class="big ${st.avgMin>=g?'grn':''}">${fnum(Math.round(st.avgMin))}m</div>
-    ${gauge([[Math.min(1,gf),'v',null,`${Math.round(st.avgMin)}m a day of a ${g}m goal`]],Math.round(gf*100)+'%')}
+    ${gauge([[Math.min(1,gf),'v',null,`${Math.round(st.avgMin)}m a day of a ${g}m goal`]],Math.round(gf*100)+'%','of goal')}
     ${lr('var(--g)','Total',fmin(st.tot))}${lr('var(--border)','Sessions',st.ses.length)}${lr('var(--border)','Longest session',fmin(st.longest))}</div>${F}</div>
   <div class="card"><div class="bd"><h3>Experience</h3><div class="lbl">Rank · ${S.track==='all'?'all tracks':TR[S.track].n}</div><div class="big ${X>0?'grn':''}">${rank(X/mx*maxXP)}</div>
-    ${gauge([[X/mx,'v',null,`${X} of ${mx} XP`]],X+' XP')}
+    ${gauge([[X/mx,'v',null,`${X} of ${mx} XP`]],X+' XP',`of ${mx}`)}
     ${TK.map(t=>{const x=xpOf(tLessons(t).filter(l=>VT.lk(l.id)));return lr(x?'var(--g)':'var(--border)',TR[t].n,`${x} XP`,trackLevel(t)?LV[trackLevel(t)].slice(0,3)+'.':'—',`track:${t}`)}).join('')}</div>${F}</div>
   </div>`;
 }
