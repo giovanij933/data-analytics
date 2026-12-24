@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-vtbDO042/giDCdir93hkeyV4AKDZVdbSINpMjwkQBns=' 'sha256-qmaCWZ3LnH4BVQWkSjSRKcy6jRjG3oWh3DiCoh1F0U4=' https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/ https://cdn.jsdelivr.net/pyodide/v0.26.4/full/ 'wasm-unsafe-eval'; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-vtbDO042/giDCdir93hkeyV4AKDZVdbSINpMjwkQBns=' 'sha256-OZgZvzDDLHp5TwYzapZZ9qwA3ZUHapFvlmeV+eU8Uu8=' https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/ https://cdn.jsdelivr.net/pyodide/v0.26.4/full/ 'wasm-unsafe-eval'; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -4137,7 +4137,7 @@ function continueHTML(){
     :'<span class="grn">Every lesson complete</span>';
   const due=D.length?`<span class="amb">${pls(D.length,'review')} due</span>`:nd?`No reviews due · next ${dl(nd)}`:LESSONS.some(l=>srOf(l.id)?.done)?'No reviews left: every lesson you\'ve completed is learned':'Reviews start the day after you complete a lesson';
   return`<div class="card"><div class="bd" style="padding-bottom:4px"><h3 style="margin-bottom:6px">Tracks</h3><div class="lbl" style="margin-bottom:8px">Beginner → Intermediate → Advanced → Expert in each track</div>${rows}</div>
-    <div class="ft"><span>${what}<span class="mu nx">${due}</span></span>${P&&P.done&&!Q.items.length?'':`<button class="btn go" data-act="startnext">&#9654; ${P&&!P.done?'Resume':'Start'} SESSION</button>`}</div></div>`;
+    <div class="ft"><span>${what}<span class="mu nx">${due}</span></span>${P&&P.done&&!Q.items.length?'':`<button class="btn go" data-act="startnext">&#9654; ${P&&!P.done?'Resume':'Start'} session</button>`}</div></div>`;
 }
 function topCards(st,F){
   // course progress and experience count all time; a card leaves out the filter its rows set
@@ -4280,7 +4280,7 @@ function tableHTML(st){
   return`<div class="th"><h3>Log</h3><button class="btn" data-act="export">Export CSV</button></div>
   <div class="tw" tabindex="0" role="region" aria-label="Table"><table class="ui-lg"><thead><tr><th>${F.th(0)}</th><th>${F.th(1)}</th><th>${F.th(2)}</th><th>${F.th(3)}</th><th>${F.th(4)}</th><th>${F.th(5)}</th><th><span class="ui-sr">Actions</span></th></tr></thead><tbody>
   ${rows.map(e=>{const l=LM[e.lesson];if(!l)return'';return`<tr><td class="mu2">${tf(e.time)}</td><td class="lm"><b>${esc(l.title)}</b></td><td>${pill(l.t)}</td><td class="mu2">${LV[l.lv]}</td><td class="mu2">${KIND[e.kind]||esc(e.kind||"—")}</td>
-    <td class="${e.ok?'grn':'red'} lk">${e.ok?'✓ Correct':'✗ Not yet'}</td><td class="lp">${tf(e.time)} · ${esc(TR[l.t]?.n||'')} · ${LV[l.lv]} · ${KIND[e.kind]||esc(e.kind||'—')}</td><td class="la"><button class="btn xs" data-act="open" data-v="${l.id}">Open</button></td></tr>`}).join('')
+    <td class="${e.ok?'grn':'red'} lk">${e.ok?'✓ Correct':'✗ Not yet'}</td><td class="lp">${tf(e.time)} · ${esc(TR[l.t]?.n||'')} · ${LV[l.lv]} · ${KIND[e.kind]||esc(e.kind||'—')}</td><td class="la"><button class="ui-open" data-act="open" data-v="${l.id}" aria-label="Open the lesson ${esc(l.title)}"></button></td></tr>`}).join('')
   ||'<tr><td colspan="7" style="text-align:center;color:var(--mu);padding:30px">No attempts in this range</td></tr>'}
   </tbody></table></div>
   <div class="calf"><div><button data-act="pp" aria-label="Previous page">&lt;</button> Page <b>${S.page}</b> of ${pages} <button data-act="pn" aria-label="Next page">&gt;</button></div><span class="dim">${n} record${n===1?'':'s'}${F.clear()}</span></div>`;
