@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-vtbDO042/giDCdir93hkeyV4AKDZVdbSINpMjwkQBns=' 'sha256-+bsgdsHo7m1W/y6dlnOGewNvY8u3pQic+j/lB8X1GfM=' https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/ https://cdn.jsdelivr.net/pyodide/v0.26.4/full/ 'wasm-unsafe-eval'; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-vtbDO042/giDCdir93hkeyV4AKDZVdbSINpMjwkQBns=' 'sha256-v5GTIE8YOqk2JueukEswpGreKgcrRdtRCg9RL9MVvEE=' https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/ https://cdn.jsdelivr.net/pyodide/v0.26.4/full/ 'wasm-unsafe-eval'; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -4252,7 +4252,7 @@ function chartsHTML(st,F){
   const ax=[],av=[],at=[];TK.forEach(t=>{[[1,2,'core'],[3,4,'adv']].forEach(([a,b,k])=>{const ls=tLessons(t).filter(l=>l.lv>=a&&l.lv<=b&&VA.lk(l.id)),d=ls.filter(l=>isDone(l.id)).length;ax.push(`${TR[t].n} ${k}`);av.push(ls.length?d/ls.length:0);at.push(`${TR[t].n} ${k==='core'?'Beginner + Intermediate':'Advanced + Expert'}: ${d} / ${ls.length} lessons`)})});
   const lvp=[1,2,3,4].map(v=>{const ls=LESSONS.filter(l=>VL.lk(l.id)&&l.lv===v);return ls.length?Math.round(ls.filter(l=>isDone(l.id)).length/ls.length*100):0});
   const acc0=ev=>{let ok=0;return ev.map((e,i)=>{ok+=e.ok?1:0;return Math.round(ok/(i+1)*100)})},gd=sd.evs.filter(e=>e.kind!=='self'),acc=acc0(gd),accF=acc0(st.evs.filter(e=>e.kind!=='self'));
-  const tAt=i=>dayAt(days[i],`${dl(days[i])}: ${fmin(trend[i])}`),aAt=i=>{const e=gd[i];return dayAt(dayOf(e),`${dl(dayOf(e))} · ${LM[e.lesson]?.title||'—'} ${e.ok?'✓ correct':'✗ not yet'} · ${acc[i]}% so far`)};
+  const tAt=i=>dayAt(days[i],`${dl(days[i])}: ${fmin(trend[i])}`),aAt=i=>{const e=gd[i];return dayAt(dayOf(e),`${dl(dayOf(e))} · ${acc[i]}% so far · ${LM[e.lesson]?.title||'—'} ${e.ok?'✓ correct':'✗ not yet'}`)};   // the share the line draws first: a reading's headline (UI, 2ii)
   return`<div class="grid gm">
     <div class="card"><div class="bd"><div class="eqh"><div><h3>Study time trend</h3><div class="big" style="font-size:20px">${fmin(st.tot)}</div><div class="lbl" style="margin-top:4px">Dashed = ${settings.goal}m daily goal</div></div>
       <div class="ks"><div>Sessions<b>${st.ses.length}</b></div><div>Lessons<b class="${st.done.length?'grn':''}">${st.done.length}</b></div><div>XP<b class="grn">+${st.xp}</b></div><div>Success<b>${st.okRate==null?'—':Math.round(st.okRate*100)+'%'}</b></div><div>Streak<b class="${st.streak?'grn':''}">${st.streak}</b></div></div></div>
