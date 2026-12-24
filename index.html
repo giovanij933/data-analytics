@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-vtbDO042/giDCdir93hkeyV4AKDZVdbSINpMjwkQBns=' 'sha256-Gai4ohHhuMghtrhabFY1b4O0Zwyvb0TcjO8fGWEdMbM=' https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/ https://cdn.jsdelivr.net/pyodide/v0.26.4/full/ 'wasm-unsafe-eval'; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-vtbDO042/giDCdir93hkeyV4AKDZVdbSINpMjwkQBns=' 'sha256-+bsgdsHo7m1W/y6dlnOGewNvY8u3pQic+j/lB8X1GfM=' https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/ https://cdn.jsdelivr.net/pyodide/v0.26.4/full/ 'wasm-unsafe-eval'; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -3949,7 +3949,7 @@ function chime(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)(
   [[660,0],[880,.22],[990,.44]].forEach(([f,o])=>{const s=AC.createOscillator(),g=AC.createGain();s.frequency.value=f;g.gain.setValueAtTime(0,t+o);g.gain.linearRampToValueAtTime(.15,t+o+.02);g.gain.exponentialRampToValueAtTime(.0001,t+o+1);s.connect(g).connect(AC.destination);s.start(t+o);s.stop(t+o+1.1)})}catch{}}
 
 /* ================= state & stats ================= */
-const S={track:'all',range:'all',sel:null,month:null,page:1,rows:20,x:{}};   // the log shows 20 rows, and Show more adds 20 (page = how many twenties), like the other apps; x: cross-filters set by clicking a card (lv, first, res, kind, wk)
+const S={track:'all',range:'all',sel:null,month:null,page:1,rows:20,x:{}};   // 20 log rows a page, like the other apps; x: cross-filters set by clicking a card (lv, first, res, kind, wk)
 {const t=new Date();S.month=new Date(t.getFullYear(),t.getMonth(),1)}
 const RL={today:'Today',week:'This week',month:'This month',year:'This year',all:'All time'};
 const tOk=t=>S.track==='all'||t===S.track;
@@ -4274,13 +4274,14 @@ const LOGC=[{label:'Time (local)',get:e=>+new Date(e.time),type:'time'},{label:'
   {label:'Level',get:e=>LV[LM[e.lesson]?.lv]},{label:'Type',get:e=>LOGK[e.kind]||e.kind},{label:'Result',get:e=>e.ok?'Correct':'Not yet'},null];
 function tableHTML(st){
   const F=UI.filter('log',LOGC,()=>{S.page=1;render()});
-  const f=F.apply([...st.evs].reverse()).filter(e=>LM[e.lesson]),tf=d=>FMT.dt.format(new Date(d));S.page=Math.max(1,S.page);
+  const f=F.apply([...st.evs].reverse()).filter(e=>LM[e.lesson]),tf=d=>FMT.dt.format(new Date(d));
   const KIND=LOGK,at=e=>+new Date(e.time);
-  // newest first, a header for each day with how it went, and "Show 20 more" (UI.filter(…).list)
-  const L=F.list(f,{at,cols:7,shown:S.page*S.rows,step:S.rows,more:'data-act="pn"',
+  // newest first, a header for each day with how it went, 20 to a page (UI.filter(…).list)
+  const L=F.list(f,{at,cols:7,page:S.page-1,per:S.rows,prev:'data-act="pp"',next:'data-act="pn"',
    day:D=>D.length>1?`${D.filter(e=>e.ok).length} of ${D.length} correct`:'',   // one attempt: its row says how it went
    row:(e,d)=>{const l=LM[e.lesson];return`<tr><td class="mu2">${d?UI.tm(at(e)):tf(e.time)}</td><td class="lm"><b>${esc(l.title)}</b></td><td>${pill(l.t)}</td><td class="mu2">${LV[l.lv]}</td><td class="mu2">${KIND[e.kind]||esc(e.kind||"—")}</td>
     <td class="${e.ok?'grn':'red'} lk">${e.ok?'✓ Correct':'✗ Not yet'}</td><td class="lp">${UI.segs([d?UI.tm(at(e)):tf(e.time),esc(TR[l.t]?.n||''),LV[l.lv],KIND[e.kind]||esc(e.kind||'—')])}</td><td class="la"><button class="ui-open" data-act="open" data-v="${l.id}" aria-label="Open the lesson ${esc(l.title)}"></button></td></tr>`}});
+  S.page=L.page+1;   // the page shown (from 1), kept within the pages there are
   return`<div class="th"><h3>Log</h3><button class="btn" data-act="export">Export CSV</button></div>
   <div class="tw" tabindex="0" role="region" aria-label="Table"><table class="ui-lg"><thead><tr><th>${F.th(0)}</th><th>${F.th(1)}</th><th>${F.th(2)}</th><th>${F.th(3)}</th><th>${F.th(4)}</th><th>${F.th(5)}</th><th><span class="ui-sr">Actions</span></th></tr></thead>
   ${L.body||'<tbody><tr><td colspan="7" style="text-align:center;color:var(--mu);padding:30px">No attempts in this range</td></tr></tbody>'}</table></div>
@@ -4755,7 +4756,7 @@ document.addEventListener('click',async e=>{
     xall:()=>{S.track='all';S.sel=null;S.x={};S.page=1;render()},
     rng:()=>{S.range=S.range===v?'all':v;S.sel=null;S.page=1;render()},   // the Today card's period tiles; tap again for all time
     day:()=>{S.sel=S.sel===v?null:v;if(S.sel){const d=pd(v);S.month=new Date(d.getFullYear(),d.getMonth(),1)}S.page=1;render()},
-    pn:()=>{S.page++;render()},   // Show more: 20 more rows of the log
+    pp:()=>{if(S.page>1){S.page--;render()}},pn:()=>{S.page++;render()},   // tableHTML keeps the page within the pages there are
     open:()=>{if(!v)return;closeModal();if(CUR&&$('#ed'))drafts[CUR]=$('#ed').value,saveDrafts();openLesson(v)},
     startnext:()=>{SFT=null;sessionForm()},lclose:closeLesson,
     // today's session: BEGIN or RESUME, another one once it's done, the track for its lesson, and the steps
