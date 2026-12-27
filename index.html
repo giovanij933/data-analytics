@@ -260,7 +260,9 @@ pre{background:var(--bg);border:1px solid var(--line);padding:12px 14px;overflow
 .li:hover{border-color:var(--accent)}
 .li b{flex:1;font-weight:500}
 .li.done{border-color:var(--success-line)}
-.rosetta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+/* minmax(0,1fr): a long line of code scrolls inside its own block; with 1fr 1fr it widened the right column past the
+   sheet's edge and cut off Python's and Tableau's Copy buttons */
+.rosetta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
 .rosetta .codeh{margin-top:0}
 
 /* today's session: the plan START shows, the step bar in the lesson view, the review panel */
@@ -309,7 +311,7 @@ pre{background:var(--bg);border:1px solid var(--line);padding:12px 14px;overflow
 @media(max-width:1000px){.g4{grid-template-columns:1fr 1fr}.gm,.g3{grid-template-columns:1fr}}
 @media(max-width:560px){
   body{padding-left:10px;padding-right:10px}
-  .g4,.fg,.rosetta{grid-template-columns:1fr}
+  .g4,.fg{grid-template-columns:1fr}.rosetta{grid-template-columns:minmax(0,1fr)}
   .sel{min-width:0;flex:1}.ctx{width:100%}
   .cell{min-height:50px;padding:3px}.cell small{display:none}.cell b{font-size:10px}
   .ed,.fg input,.fg select,.fg textarea,.vpin input,.ui-set input{font-size:16px}
