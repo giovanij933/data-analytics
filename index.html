@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-vtbDO042/giDCdir93hkeyV4AKDZVdbSINpMjwkQBns=' 'sha256-G821rWyzAY393B8OiEBm2jXeRp2smSEWeVN+oDt7PCI=' https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/ https://cdn.jsdelivr.net/pyodide/v0.26.4/full/ 'wasm-unsafe-eval'; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-vtbDO042/giDCdir93hkeyV4AKDZVdbSINpMjwkQBns=' 'sha256-5kRbjU5CYwGWWVtwTyjZzgUHt9WhplYpyxx1uynWWsg=' https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/ https://cdn.jsdelivr.net/pyodide/v0.26.4/full/ 'wasm-unsafe-eval'; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -3805,7 +3805,8 @@ let progress=load(K.p,{}),events=load(K.e,[]),sessions=fixS(load(K.s,[])),drafts
 settings.plan?.items?.forEach?.(x=>{if(x&&typeof x.id==='string'&&!x.l){x.l=x.id;delete x.id}});
 // a full disk must not abort the click that saved; sync.js says what happened and how to make room
 const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
-const save=()=>{if(![[K.p,progress],[K.e,events],[K.s,sessions],[K.c,settings]].every(([k,v])=>keep(k,v)))toast('Storage write failed — take a backup');UI.replan()};
+// every key is written even when one fails (every() stopped at the first, so the plan and the last lesson weren't saved)
+const save=()=>{if(![[K.p,progress],[K.e,events],[K.s,sessions],[K.c,settings]].map(([k,v])=>keep(k,v)).every(Boolean))toast('Storage write failed — take a backup');UI.replan()};
 const saveDrafts=()=>keep(K.d,drafts);
 const saveVideos=()=>{if(!keep(K.v,videos))toast('Storage write failed — take a backup')};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -4332,7 +4333,11 @@ function stKeep(){
   if(i<0)sessions.push(s);else sessions[i]=s;save();
 }
 function stEnd(){if(!ST)return;stPause();stKeep();ST=null}
-setInterval(()=>{if(!ST)return;const s=stSec(),el=$('#stime');if(el)el.textContent=mmss(s);
+// inside TODAY, another tab hides this app's pane without a visibilitychange (the frame stays visible to the page):
+// the session pauses there and is kept, so TODAY shows its minutes and the time spent in another app isn't counted
+const paneOff=()=>{try{const f=window.frameElement;return !!f&&f.ownerDocument.defaultView.getComputedStyle(f).visibility==='hidden'}catch(e){return false}};
+setInterval(()=>{if(!ST)return;const off=paneOff();if(off&&ST.run){stPause();stKeep()}else if(!off&&!ST.run&&!document.hidden&&!$('#po').classList.contains('hidden'))stStart();
+  const s=stSec(),el=$('#stime');if(el)el.textContent=mmss(s);
   if(!ST.chimed&&settings.focus&&s>=settings.focus*60){ST.chimed=true;chime();toast(`${settings.focus} minutes of focus — great work. Take a short break?`)}},500);
 document.addEventListener('visibilitychange',()=>{if(!ST)return;if(document.hidden){stPause();stKeep()}else if(!$('#po').classList.contains('hidden'))stStart()});
 window.addEventListener('pagehide',()=>{if(ST){stEnd()}});
@@ -4787,7 +4792,8 @@ document.addEventListener('click',async e=>{
       UI.undo('Editor reset to the starter code',()=>{const ed=$('#ed');if(ed)ed.value=was;drafts[l.id]=was;saveDrafts()})},
     ans:()=>{const i=+v,p=pr(l.id),ok=i===l.quiz.a;
       // a review takes your first answer: right is got it, wrong is not yet
-      if(p.done){const s=sstep();if(s?.k==='r'&&s.res==null){logEvent('quiz',ok);grade(s,ok?1:0);drawLessonKeep()}
+      // outside a review, practice on a done lesson is still study: logged as a code Check on it is (no XP, no attempt)
+      if(p.done){const s=sstep();if(s?.k==='r'&&s.res==null){logEvent('quiz',ok);grade(s,ok?1:0);drawLessonKeep()}else logEvent('quiz',ok);
         setFb(ok?'ok':'no',(ok?'✓ ':'Not quite. ')+esc(l.quiz.why));if(!ok)document.querySelectorAll('.opt')[i]?.classList.add('wrong');return}
       p.att++;logEvent('quiz',ok);
       document.querySelectorAll('.opt').forEach((o,j)=>{o.classList.remove('wrong');if(j===i&&!ok)o.classList.add('wrong')});
