@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-vtbDO042/giDCdir93hkeyV4AKDZVdbSINpMjwkQBns=' 'sha256-3cHFJ0Jw5rxJCzqlGMwHuHDHIuMJ5TflzM7n1vSg/K4=' https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/ https://cdn.jsdelivr.net/pyodide/v0.26.4/full/ 'wasm-unsafe-eval'; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-vtbDO042/giDCdir93hkeyV4AKDZVdbSINpMjwkQBns=' 'sha256-yUiBBPQt0D+r5PBxDmjFGkVguRJsYftt/Se26jff4ho=' https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/ https://cdn.jsdelivr.net/pyodide/v0.26.4/full/ 'wasm-unsafe-eval'; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -2846,11 +2846,11 @@ skipped, so it counts as neither a win nor a loss.
 
 Best profit factor: above 1 means the contract won more than it lost.
 Built-in sample: NQZ6 leads (about 2.1) and GCZ6 sits below 1 (about
-0.67). Apps' data: a year of front months, so 16 or 17 contracts (each
+0.67). Apps' data: a year of front months, so 15 to 17 contracts (each
 quarter's NQ, ES and GC). The top profit factor (above 5) belongs to a
 thin contract with fewer than 25 trades, the busiest contract (about
-100 trades) sits between about 1 and 2, and one to four sit below 1. A
-ratio from a handful of trades says little.
+100 trades) sits between about 1 and 2, and usually one to four sit
+below 1. A ratio from a handful of trades says little.
 Payoff ratio: on the built-in sample every win is +895 and every loss
 -305, so it is 895 / 305 = 2.93, except that ESZ6 and GCZ6 also have -5
 trades: they count as losses, shrink the average loss and push the ratio
@@ -4687,12 +4687,13 @@ function reviewText(){
 /* ================= sample learner ================= */
 // a year of study ending today: SQL and Python in turn from the start, Tableau joining after four months and SAS after
 // seven, each in its own track order. A session most weekdays and some weekends, longer as the habit sets in; fewer in
-// a busy spring, none in the summer week away or over Christmas. Harder lessons take more days, more failed checks or
-// wrong answers and the odd hint. Before each lesson the learner reviews what's due and mostly gets it; today's reviews
-// are left for you, and today's lesson is still in progress. Fixed seed: the same every time, only the dates move.
+// a busy spring, none in the summer week away or over Christmas (but no time off in the last two weeks: the sample
+// always runs to today). Harder lessons take more days, more failed checks or wrong answers and the odd hint. Before
+// each lesson the learner reviews what's due and mostly gets it; today's reviews are left for you, and today's lesson
+// is still in progress. Fixed seed: the same every time, only the dates move.
 // force: TODAY's Settings › Sample data has asked already
 async function sample(force){
-  if(!force&&(events.length||sessions.length||Object.values(progress).some(p=>p.done))&&!await UI.confirm({title:'Load the sample?',body:'Your progress, attempts and study history are replaced with the sample month.',ok:'Replace',danger:true}))return;
+  if(!force&&(events.length||sessions.length||Object.values(progress).some(p=>p.done))&&!await UI.confirm({title:'Load the sample?',body:'Your progress, attempts and study history are replaced with the sample year.',ok:'Replace',danger:true}))return;
   let sd=1337;const rnd=()=>(sd=sd*16807%2147483647)/2147483647,ri=(a,b)=>a+Math.floor(rnd()*(b-a+1));
   // reviews draw on a second seed, so the rest of the sample doesn't shift with them
   let s2=4242;const rn2=()=>(s2=s2*16807%2147483647)/2147483647;
@@ -4700,18 +4701,19 @@ async function sample(force){
   progress={};events=[];sessions=[];settings.plan=null;
   for(let ago=364;ago>=0;ago--){
     const k=addDays(t0,-ago),d=pd(k),w=(364-ago)/7,wd=d.getDay(),m=d.getMonth(),dd=d.getDate(),am=1+(8-new Date(d.getFullYear(),7,1).getDay())%7;
-    if((m===11&&dd>=24)||(m===0&&dd<=1)||(m===7&&dd>=am-2&&dd<am+7))continue;   // Christmas and the summer week away
+    if(ago>13&&((m===11&&dd>=24)||(m===0&&dd<=1)||(m===7&&dd>=am-2&&dd<am+7)))continue;   // Christmas and the summer week away
     if(ago&&rnd()<(wd===6?.7:wd===0?.4:w>=16&&w<22?.4:.1))continue;               // rest days: most Saturdays, a busy spring
     // the next lesson: the active track studied longest ago that still has one left
     if(!cur){const T=['sql','py',...(w>=17?['tab']:[]),...(w>=30?['sas']:[])].filter(t=>nextIn(t)).sort((x,y)=>(last[x]||0)-(last[y]||0));
       if(!T.length)break;const l=nextIn(T[0]),run=TR[l.t].run;
       cur={l,days:ri(l.lv,l.lv+1)+(l.lv>2?1:0),fails:run?Math.max(0,l.lv-1+ri(-1,1)):ri(0,1),hint:l.lv>=3&&rnd()<.35?1:0,dn:0}}
-    const {l}=cur,p=pr(l.id),min=Math.min(90,ri(20,40)+Math.round(w/4)+(wd%6?0:15)),fin=++cur.dn>=cur.days&&ago>0;last[l.t]=365-ago;
-    // the session has ended by now today
+    const {l}=cur,p=pr(l.id);let min=Math.min(90,ri(20,40)+Math.round(w/4)+(wd%6?0:15));const fin=++cur.dn>=cur.days&&ago>0;last[l.t]=365-ago;
+    // today's session has ended by now, a shorter one if the day has only just begun
+    if(!ago)min=Math.min(min,Math.floor((now-new Date(d.getFullYear(),m,dd))/6e4)-5);if(min<5)continue;
     let at=new Date(d.getFullYear(),m,dd,rnd()<.35?ri(6,8):ri(18,21),ri(0,59)).getTime();if(!ago)at=Math.min(at,now-(min+5)*6e4);
     const rv=ago?dueList(k).slice(0,3).map(x=>x.l):[];rv.forEach(x=>pr(x.id).sr={...progress[x.id].sr,[k]:rn2()<.85?1:0});
     sessions.push({id:uid(),time:new Date(at).toISOString(),min,lessons:[...rv.map(x=>x.id),l.id],tracks:[...new Set([...rv.map(x=>x.t),l.t])]});
-    let mm=ri(5,12);const kind=TR[l.t].run?'check':'quiz',ev=ok=>{p.att++;events.push({id:uid(),time:new Date(at+mm*6e4).toISOString(),lesson:l.id,kind,ok});mm=Math.min(min-1,mm+ri(3,9))};
+    let mm=Math.min(min-1,ri(5,12));const kind=TR[l.t].run?'check':'quiz',ev=ok=>{p.att++;events.push({id:uid(),time:new Date(at+mm*6e4).toISOString(),lesson:l.id,kind,ok});mm=Math.min(min-1,mm+ri(3,9))};
     for(let f=fin?cur.fails-p.att:Math.min(cur.fails-p.att,Math.ceil(cur.fails/cur.days));f>0;f--)ev(false);
     if(fin){p.hint=cur.hint;ev(true);p.done=true;p.first=p.att===1&&!p.hint&&!p.rev;p.xp=Math.round(XPL[l.lv]*(p.first?1.5:1));p.date=k;cur=null}
   }
