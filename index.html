@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-vtbDO042/giDCdir93hkeyV4AKDZVdbSINpMjwkQBns=' 'sha256-5kRbjU5CYwGWWVtwTyjZzgUHt9WhplYpyxx1uynWWsg=' https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/ https://cdn.jsdelivr.net/pyodide/v0.26.4/full/ 'wasm-unsafe-eval'; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-vtbDO042/giDCdir93hkeyV4AKDZVdbSINpMjwkQBns=' 'sha256-3cHFJ0Jw5rxJCzqlGMwHuHDHIuMJ5TflzM7n1vSg/K4=' https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/ https://cdn.jsdelivr.net/pyodide/v0.26.4/full/ 'wasm-unsafe-eval'; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -2719,16 +2719,16 @@ Physical layer: double-click Meals → drag Checkins in
     SUM([Pnl]), SUM([Sleep]), AVG([Energy])
   → each measure is computed on its own table:
     built-in sample: 147 trades, $14,920, 317.5 h (46 check-ins), 2.61
-    apps' data:      about 655 trades, $65,000, 2,650 h (345 check-ins), 3.7
+    apps' data:      about 655 trades, $125,000, 2,650 h (345 check-ins), 3.7
     (the apps' samples run a year back from today, so their figures move
     a little from one day to the next: they're rounded here)
 
 Physical layer (new workbook): drag trades onto the canvas →
   double-click it → drag checkins in → Inner, Day = Day → same table
     built-in sample: 113 trades, $12,375, 766.5 h, 2.58
-    apps' data:      about 620 trades, $62,000, 4,750 h, 3.7
-  Trades and P&L drop: the inner join removes every trade on a day
-    without a check-in.
+    apps' data:      about 625 trades, $120,000, 4,800 h, 3.7
+  Trades drop, and usually P&L with them: the inner join removes every
+    trade on a day without a check-in.
   SUM([Sleep]) jumps (more than doubles on the built-in sample): each
     check-in is copied onto every trade of its day, while check-in days
     without trades are gone.
@@ -2737,9 +2737,9 @@ Physical layer (new workbook): drag trades onto the canvas →
 
 Left join, trades on the left:
   fixed: every trade is back (147 and $14,920; apps' data about 655
-    and $65,000), with empty check-in fields on days without a check-in
+    and $125,000), with empty check-in fields on days without a check-in
   not fixed: sleep is still repeated per trade (766.5 h; apps' data
-    about 4,750 h), energy is still weighted by trades (2.58; about 3.7), and
+    about 4,800 h), energy is still weighted by trades (2.58; about 3.7), and
     check-in days without trades are still missing
 Only the relationship gets all four numbers right.`}},
 {id:'tab4',t:'tab',lv:2,title:'Calculated fields',
@@ -2849,16 +2849,17 @@ Built-in sample: NQZ6 leads (about 2.1) and GCZ6 sits below 1 (about
 0.67). Apps' data: a year of front months, so 16 or 17 contracts (each
 quarter's NQ, ES and GC). The top profit factor (above 5) belongs to a
 thin contract with fewer than 25 trades, the busiest contract (about
-100 trades) sits near 1, and two or three sit below 1. A ratio from a
-handful of trades says little.
+100 trades) sits between about 1 and 2, and one to four sit below 1. A
+ratio from a handful of trades says little.
 Payoff ratio: on the built-in sample every win is +895 and every loss
 -305, so it is 895 / 305 = 2.93, except that ESZ6 and GCZ6 also have -5
 trades: they count as losses, shrink the average loss and push the ratio
 up (ESZ6 about 4.2, GCZ6 3.1, NQZ6 2.93). On the apps' data wins and
-losses come in many sizes (2R and 3R targets, early exits, stops that
-slip, scratches), so each contract has its own ratio: most between 0.75
-and 1.25, none above 2. Their average win is about the size of their
-average loss, so what makes them money is how often they win.
+losses come in many sizes (1 to 3 contracts, 2R and 3R targets, early
+exits, stops that slip, scratches), so each contract has its own ratio:
+most between 0.75 and 1.25, at most one above 2. Their average win is
+about the size of their average loss, so what makes them money is how
+often they win.
 
 $ per minute: SUM / SUM is the dollars the contract made per minute in
 the market. AVG([Pnl] / [Minutes]) is the average trade's own rate, so a
@@ -2912,8 +2913,8 @@ Reading it: days with trades but no check-in have no energy point, and
 check-in days without trades have no date on Trades' axis, so their
 energy is left out. On both datasets, days with a 1-2 check-in average
 clearly less P&L than days with a 4-5 (built-in sample: about 110 vs 730;
-apps' data: about break-even vs about 440),
-but many of them still finish green: a hint, not a rule.`}},
+apps' data: usually a loss of a few hundred vs about 840), but some of
+them still finish green: a hint, not a rule.`}},
 {id:'tab15',t:'tab',lv:2,title:'Reference lines & trend lines',
  learn:['The <b>Analytics</b> pane (the tab next to Data) holds ready-made items you drag onto the view, among them Constant Line, Average Line, Median with Quartiles, Box Plot, Totals, Trend Line and Forecast, plus custom Reference Line, Reference Band and Distribution Band. Drag a line and drop zones appear: <b>Table</b>, <b>Pane</b> or <b>Cell</b>. That is the scope: one line for the whole view, one per pane (each [Contract] row, say) or one per cell. Right-click a line → Edit to change it later.','A reference line is computed from the <b>marks</b> in the view, not the raw rows. On daily SUM([Pnl]) bars an Average Line is the mean of the bars: your average trading day, not your average trade (a day with four trades counts once, as their total). Days with no trades are not zeros; they have no bar, so they don&rsquo;t count. Put [Contract] on Rows and even the Table average moves, because each mark is now one contract on one day; switch the scope to Per Pane for one average per contract.','A <b>Trend Line</b> (Linear, Logarithmic, Exponential, Polynomial or Power) needs numbers or dates on both axes, so use continuous DAY([Day]), not text headers. By default it draws one trend per colour (“Allow a trend line per color” in its options). Right-click it → <b>Describe Trend Line</b> for the equation, R-Squared (how much of the variation the line explains) and the p-value: above 0.05, the slope could well be noise.'],
  ex:R`Daily practice minutes (mind)
@@ -3112,9 +3113,9 @@ source and no source is primary; blend only when the sources can't be modelled t
       AVG([Pnl])                     average per trade
     Built-in sample: 27 green days (92 trades, 3.4 a day, +269 a trade),
       17 red days (55 trades, 3.2 a day, -179 a trade).
-    Apps' data: about 155 green days (about 450 trades, 2.9 a day, about
-      +210 a trade), about 70 red (about 205 trades, 2.9 a day, about
-      -140 a trade).
+    Apps' data: about 160 green days (about 460 trades, 2.9 a day, about
+      +390 a trade), about 67 red (about 195 trades, 2.9 a day, about
+      -280 a trade).
     About the same number of trades either way: these logs show no
     over-trading on red days.
 
