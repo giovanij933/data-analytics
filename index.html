@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-vtbDO042/giDCdir93hkeyV4AKDZVdbSINpMjwkQBns=' 'sha256-UqsHx3rirnpBgFZW24F3oUE90EHAdxz7NSllw9uB8AQ=' https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/ https://cdn.jsdelivr.net/pyodide/v0.26.4/full/ 'wasm-unsafe-eval'; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-vtbDO042/giDCdir93hkeyV4AKDZVdbSINpMjwkQBns=' 'sha256-WLCpGtmfEapEPaW05Xm2f71vnk3k+mqaEfrBDR1mcUA=' https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/ https://cdn.jsdelivr.net/pyodide/v0.26.4/full/ 'wasm-unsafe-eval'; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -161,7 +161,7 @@ td .acts button:hover{border-color:var(--accent);color:var(--accent-text)}
 .modal{position:fixed;inset:0;background:var(--scrim);display:flex;align-items:center;justify-content:center;z-index:25;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
 .box{background:var(--card);border:1px solid var(--border-soft);padding:20px;width:100%;max-width:560px;max-height:92vh;overflow:auto}
 .box.wide{max-width:900px}
-#mbox:focus{outline:0}
+#mbox:focus,#po h2:focus{outline:0}
 .box h3{font-size:17px;font-weight:600;color:var(--text-primary);margin-bottom:14px}
 .box p{margin-bottom:12px}
 .fg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -4308,7 +4308,7 @@ function render(){
   const st=stats(),F='';   // the date range is shown once, under the filters, like the other apps
   // under the filters, only what they don't show: the dates the numbers cover ("Statistics for All Practices — All
   // time" repeated the two filters right above it)
-  $('#ctx').textContent=S.sel?fdate(S.sel):`${fdate(st.from)} → ${fdate(st.to)}`;
+  $('#ctx').textContent=S.sel||st.from===st.to?fdate(S.sel||st.from):`${fdate(st.from)} → ${fdate(st.to)}`;
   const ban=events.length||sessions.length?'':`<div class="card ban"><div><h2 style="margin:0 0 4px;font-size:1.17em">Welcome to LEARN</h2><div class="mu" style="font-size:12px">${LESSONS.length} lessons from beginner to expert. SQL and Python exercises run and auto-grade right here; SAS and Tableau lessons teach with real code, quizzes and practice. Every lesson has video searches you can pin.</div></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="open" data-v="sql1">&#9654; Start with SQL</button><button class="btn" data-act="open" data-v="py1">&#9654; Start with Python</button><button class="btn" data-act="catalog">All lessons</button><button class="btn" data-act="sample">Load sample</button></div></div>`;
   // today and what to learn next don't depend on the filters, so they sit above them (today's numbers are in the hero)
@@ -4499,7 +4499,7 @@ function spi(x,i,P){
 // START: today's session. Under way, it picks up where you left off; done, it says how it went; else it offers a new one
 function sessionForm(fresh,P=tp()){
   const U=usual(),D=dueList(),nd=nextDue(),hd='<h3>Today\'s session</h3>';
-  const yours=U.n<3?`your usual is <b>20 min</b> until you've timed 3 sessions`:`your usual is <b>${U.min} min</b>, the median of your last ${U.n} sessions`;
+  const yours=U.n<3?`sessions are sized for <b>20 min</b> until you've timed 3`:`your usual is <b>${U.min} min</b>, the median of your last ${U.n} sessions`;
   if(P&&!fresh){
     const more=planFor().items.length;
     const E=P.done&&sdone(P);
