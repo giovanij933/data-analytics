@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-vtbDO042/giDCdir93hkeyV4AKDZVdbSINpMjwkQBns=' 'sha256-Z8NqfVUMo4nZJGfCczrNdv4v6Z/3yKeE6chwS2kiRI8=' https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/ https://cdn.jsdelivr.net/pyodide/v0.26.4/full/ 'wasm-unsafe-eval'; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-vtbDO042/giDCdir93hkeyV4AKDZVdbSINpMjwkQBns=' 'sha256-UqsHx3rirnpBgFZW24F3oUE90EHAdxz7NSllw9uB8AQ=' https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/ https://cdn.jsdelivr.net/pyodide/v0.26.4/full/ 'wasm-unsafe-eval'; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -4574,7 +4574,7 @@ function dataForm(){
     ${UI.sampleRow()||row('Sample data','A year of a learner on SQL, Python, Tableau and SAS. Replaces your progress.',btns('<button type="button" class="btn" data-act="sample">Load sample</button>'))}
     ${row('Reset all progress','Clears progress, attempts, study history and drafts. Pinned videos are kept.',btns('<button type="button" class="btn ui-danger" data-act="clear">Reset all</button>'))}
   </div><input id="i_file" type="file" accept=".json,application/json" class="hidden" aria-label="Backup file">
-    <p class="mu" style="margin-top:10px;font-size:11px">Everything stays on this device. The SQL engine and Python runtime are downloaded once from public CDNs and then cached for offline use; videos always need a connection.</p>
+    <p class="mu" style="margin-top:10px;font-size:11px">What you do here stays on this device and, with Sync on, your other devices. The SQL engine and Python runtime are downloaded once from public CDNs and then cached for offline use; videos always need a connection.</p>
     <div class="mact"><button type="button" class="btn pri" data-act="savedata">Save</button></div>`);
 }
 /* ================= daily review: a script to read over at the end of each study day =================
@@ -4671,7 +4671,7 @@ function review(day){
 function reviewForm(day){
   const D=rvDays();if(!D.length)return toast('Nothing to review yet');
   day=D.includes(day)?day:rvDefault();const i=D.indexOf(day);
-  openModal(`<div class="rvh"><h3>Daily review · ${pd(day).toLocaleDateString('en-US',{weekday:'short'})}, ${fdate(day)}</h3>
+  openModal(`<div class="rvh"><h3>Daily review · <span class="ui-nb">${pd(day).toLocaleDateString('en-US',{weekday:'short'})}, ${fdate(day)}</span></h3>
     <button type="button" class="btn" data-act="rvgo" data-v="${D[i-1]||''}" ${i>0?'':'disabled'} aria-label="Previous study day">&lt;</button><button type="button" class="btn" data-act="rvgo" data-v="${D[i+1]||''}" ${i<D.length-1?'':'disabled'} aria-label="Next study day">&gt;</button></div>
     <div id="rvb">${review(day)}</div>
     <div class="mact rvf"><button type="button" class="btn" data-act="rvcopy">Copy</button><button type="button" class="btn pri" data-act="close">Done</button></div>`);
