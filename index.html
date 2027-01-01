@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-vtbDO042/giDCdir93hkeyV4AKDZVdbSINpMjwkQBns=' 'sha256-yUiBBPQt0D+r5PBxDmjFGkVguRJsYftt/Se26jff4ho=' https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/ https://cdn.jsdelivr.net/pyodide/v0.26.4/full/ 'wasm-unsafe-eval'; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-vtbDO042/giDCdir93hkeyV4AKDZVdbSINpMjwkQBns=' 'sha256-WLCpGtmfEapEPaW05Xm2f71vnk3k+mqaEfrBDR1mcUA=' https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/ https://cdn.jsdelivr.net/pyodide/v0.26.4/full/ 'wasm-unsafe-eval'; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -161,7 +161,7 @@ td .acts button:hover{border-color:var(--accent);color:var(--accent-text)}
 .modal{position:fixed;inset:0;background:var(--scrim);display:flex;align-items:center;justify-content:center;z-index:25;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
 .box{background:var(--card);border:1px solid var(--border-soft);padding:20px;width:100%;max-width:560px;max-height:92vh;overflow:auto}
 .box.wide{max-width:900px}
-#mbox:focus{outline:0}
+#mbox:focus,#po h2:focus{outline:0}
 .box h3{font-size:17px;font-weight:600;color:var(--text-primary);margin-bottom:14px}
 .box p{margin-bottom:12px}
 .fg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -3829,7 +3829,7 @@ const FMT={dmy:new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year
 const fdate=s=>FMT.dmy.format(pd(s));
 const fsd=s=>FMT.nd.format(pd(s));
 const fnum=v=>FMT.n1.format(+v);
-const fmin=m=>{m=Math.round(m||0);return m>=60?`${Math.floor(m/60)}h ${m%60}m`:`${m}m`};
+const fmin=m=>{m=Math.round(m||0);return m>=60?`${Math.floor(m/60)}h${m%60?` ${m%60}m`:''}`:`${m}m`};
 const mmss=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600);return h?`${h}:${pad(Math.floor(s%3600/60))}:${pad(s%60)}`:`${Math.floor(s/60)}:${pad(s%60)}`};
 const pct=(a,b)=>b?Math.round(a/b*100)+'%':'0%';
 const pls=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
@@ -4134,7 +4134,7 @@ function continueHTML(){
   const P=tp(),Q=P&&!P.done?P:planFor(),L=Q.items.find(x=>x.k==='l'),rec=L?LM[L.l]:recommend(),D=dueList(),nd=nextDue(),n=nrv(Q.items),E=P?.done&&sdone(P);
   const rows=TK.map(t=>{const ls=tLessons(t),d=ls.filter(l=>isDone(l.id)).length,n=nextIn(t),lv=trackLevel(t);
     return`<div class="tk"><div class="tkh">${pill(t)}<b>${n?esc(n.title):'<span class="grn">Track complete 🎉</span>'}</b><span class="mu" style="font-size:11px">${n?LV[n.lv]:''}</span>
-      ${n?`<button class="btn xs ${n.id===rec.id?'go':''}" data-act="open" data-v="${n.id}">${isDone(n.id)?'Review':'&#9654; Start'}</button>`:`<button class="btn xs" data-act="catalog" data-v="${t}">Review</button>`}</div>
+      ${n?`<button class="btn xs" data-act="open" data-v="${n.id}">${isDone(n.id)?'Review':'&#9654; Start'}</button>`:`<button class="btn xs" data-act="catalog" data-v="${t}">Review</button>`}</div>
       <div class="hb"><i style="width:${d/ls.length*100}%;background:${TR[t].col}"></i></div>
       <div class="row mu"><span>${d} / ${ls.length} lessons</span><span>${lv?'Cleared: <span class="grn">'+LV[lv]+'</span>':'Level 1 in progress'}</span></div></div>`}).join('');
   // today's session, then the reviews waiting
@@ -4144,7 +4144,7 @@ function continueHTML(){
     :'<span class="grn">Every lesson complete</span>';
   const due=D.length?`<span class="amb">${pls(D.length,'review')} due</span>`:nd?`No reviews due · next ${dl(nd)}`:LESSONS.some(l=>srOf(l.id)?.done)?'No reviews left: every lesson you\'ve completed is learned':'Reviews start the day after you complete a lesson';
   return`<div class="card"><div class="bd" style="padding-bottom:4px"><h3 style="margin-bottom:6px">Tracks</h3><div class="lbl" style="margin-bottom:8px">Beginner → Intermediate → Advanced → Expert in each track</div>${rows}</div>
-    <div class="ft"><span>${what}<span class="mu nx">${due}</span></span>${P&&P.done&&!Q.items.length?'':`<button class="btn go" data-act="startnext">&#9654; ${P&&!P.done?'Resume':'Start'} session</button>`}</div></div>`;
+    <div class="ft"><span>${what}<span class="mu nx">${due}</span></span>${P&&P.done&&!Q.items.length?'':`<button class="btn" data-act="startnext">&#9654; ${P&&!P.done?'Resume':'Start'} session</button>`}</div></div>`;   // plain, like a track's Start: the header's, always on screen here, is the main one
 }
 function topCards(st,F){
   // course progress and experience count all time; a card leaves out the filter its rows set
@@ -4181,19 +4181,19 @@ function weekRev(){
     const byT={};P.forEach(([id])=>{const t=LM[id]?.t;if(t)byT[t]=(byT[t]||0)+1});
     const wk={};Sx.forEach(x=>{const w=W.mon(dayOf(x));wk[w]=(wk[w]||0)+(+x.min||0)});const pw=Object.keys(wk).filter(w=>w<ws).sort().slice(-8),aw=avg(pw.map(w=>wk[w]));
     const max=Math.max(...ks.map(mins),goal,1);
-    const days=ks.map(k=>{const m=mins(k),l=P.filter(([,p])=>p.date===k).length;return {k,n:m||l?[l?pl(l,'lesson'):'',m>=goal?'goal met':m?`${Math.round(goal-m)} min short`:''].filter(Boolean).join(' · '):'',v:m?fmin(m):'',bar:m/max,cls:m>=goal?'pos':''}});
-    const miss=ks.filter(k=>k<=today()&&!dd.includes(k)),good=[],look=[],q=['What is my one focus for next week?'];
+    const days=ks.map(k=>{const m=mins(k),l=P.filter(([,p])=>p.date===k).length;return {k,n:m||l?[l?pl(l,'lesson'):'',m>=goal?'goal met':m?`${Math.ceil(goal-m)} min ${k===today()?'to go':'short'}`:''].filter(Boolean).join(' · '):'',v:m?fmin(m):'',bar:m/max,cls:m>=goal?'pos':''}});
+    const since=[...Sx,...Ev].reduce((a,x)=>{const d=dayOf(x);return !a||d<a?d:a},''),left=W.left(ws),miss=W.missed(ws,since,k=>dd.includes(k)),good=[],look=[],q=['What is my one focus for next week?'];
     if(met.length)good.push(`I hit my ${goal}-minute goal on ${pl(met.length,'day')}.`);
     if(P.length)good.push(`${pl(P.length,'lesson')} done, <b class="pos">+${xp} XP</b>.`);
     if(acc!=null&&acc>=70)good.push(`Right on the first try in <b>${acc}%</b> of exercises.`);
     if(miss.length&&miss.length<7)look.push(`No study on ${and(miss.map(wd))}.`);
     if(acc!=null&&acc<60)look.push(`Right on the first try in only ${acc}% of exercises: worth a review session.`);
-    if(aw&&tot<aw*.8)look.push(`Less study than my usual week (${fmin(tot)} against ${fmin(aw)}).`);
+    if(aw&&tot<aw*.8&&!left)look.push(`Less study than my usual week (${fmin(tot)} against ${fmin(aw)}).`);
     if(acc!=null&&acc<70)q.push('Which topic tripped me up most, and when will I review it?');
     if(miss.length&&miss.length<7)q.push(`What got in the way on ${wd(miss[0])}?`);
     q.push('One thing to repeat next week. One thing to cut.');
     return {week:`I studied <b>${fmin(tot)}</b> on ${pl(dd.length,'day')} and hit my ${goal}-minute goal on ${met.length}. ${pl(P.length,'lesson')} done (<b class="pos">+${xp} XP</b>)${acc!=null?`, ${acc}% right on the first try`:''}.`,
-      context:aw!=null?`Over my last ${pl(pw.length,'week')} I averaged <b>${fmin(aw)}</b> a week, so this week was ${tot>aw*1.05?'<b>more</b> than usual':tot<aw*.95?'<b>less</b> than usual':'<b>about usual</b>'}.`:'',
+      context:aw!=null?`${pw.length>1?`Over my last ${pw.length} weeks I averaged <b>${fmin(aw)}</b> a week`:`The week before I did <b>${fmin(aw)}</b>`}${left?`. This week has ${pl(left,'day')} left.`:`, so this week was ${tot>aw*1.05?'<b>more</b>':tot<aw*.95?'<b>less</b>':'<b>about the same</b>'}.`}`:'',
       days,good,look,more:Object.keys(byT).length?[['Tracks',`<p>${Object.entries(byT).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`${esc(TR[t]?.n||t)} <b>${pl(n,'lesson')}</b>`).join(' · ')}.</p>`]]:[],questions:q};
   }});
 }
@@ -4308,9 +4308,9 @@ function render(){
   const st=stats(),F='';   // the date range is shown once, under the filters, like the other apps
   // under the filters, only what they don't show: the dates the numbers cover ("Statistics for All Practices — All
   // time" repeated the two filters right above it)
-  $('#ctx').textContent=S.sel?fdate(S.sel):`${fdate(st.from)} → ${fdate(st.to)}`;
+  $('#ctx').textContent=S.sel||st.from===st.to?fdate(S.sel||st.from):`${fdate(st.from)} → ${fdate(st.to)}`;
   const ban=events.length||sessions.length?'':`<div class="card ban"><div><h2 style="margin:0 0 4px;font-size:1.17em">Welcome to LEARN</h2><div class="mu" style="font-size:12px">${LESSONS.length} lessons from beginner to expert. SQL and Python exercises run and auto-grade right here; SAS and Tableau lessons teach with real code, quizzes and practice. Every lesson has video searches you can pin.</div></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn go" data-act="open" data-v="sql1">&#9654; Start with SQL</button><button class="btn" data-act="open" data-v="py1">&#9654; Start with Python</button><button class="btn" data-act="catalog">All lessons</button><button class="btn" data-act="sample">Load sample</button></div></div>`;
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="open" data-v="sql1">&#9654; Start with SQL</button><button class="btn" data-act="open" data-v="py1">&#9654; Start with Python</button><button class="btn" data-act="catalog">All lessons</button><button class="btn" data-act="sample">Load sample</button></div></div>`;
   // today and what to learn next don't depend on the filters, so they sit above them (today's numbers are in the hero)
   // the same order as every app: Today, Up next (the next lesson, UI.upNext), (filters), four numbers, calendar + what
   // stands out, trends, breakdowns, more (every track, to switch), Log
@@ -4499,7 +4499,7 @@ function spi(x,i,P){
 // START: today's session. Under way, it picks up where you left off; done, it says how it went; else it offers a new one
 function sessionForm(fresh,P=tp()){
   const U=usual(),D=dueList(),nd=nextDue(),hd='<h3>Today\'s session</h3>';
-  const yours=U.n<3?`your usual is <b>20 min</b> until you've timed 3 sessions`:`your usual is <b>${U.min} min</b>, the median of your last ${U.n} sessions`;
+  const yours=U.n<3?`sessions are sized for <b>20 min</b> until you've timed 3`:`your usual is <b>${U.min} min</b>, the median of your last ${U.n} sessions`;
   if(P&&!fresh){
     const more=planFor().items.length;
     const E=P.done&&sdone(P);
@@ -4571,10 +4571,10 @@ function dataForm(){
     ${UI.appearance()}
     ${row('Sync',window.ISXSync?.state==='ok'?'On · this app syncs across your devices':'Keep every app the same on all your devices',btns('<button type="button" class="btn" data-act="sync">Sync…</button>'))}
     ${row('Backup','Saved on this device. Download a copy, or restore one.',btns('<button type="button" class="btn" data-act="backup">Back up JSON</button><button type="button" class="btn" data-act="restore">Restore</button>'))}
-    ${row('Sample data','A year of a learner on SQL, Python, Tableau and SAS. Replaces your progress.',btns('<button type="button" class="btn" data-act="sample">Load sample</button>'))}
+    ${UI.sampleRow()||row('Sample data','A year of a learner on SQL, Python, Tableau and SAS. Replaces your progress.',btns('<button type="button" class="btn" data-act="sample">Load sample</button>'))}
     ${row('Reset all progress','Clears progress, attempts, study history and drafts. Pinned videos are kept.',btns('<button type="button" class="btn ui-danger" data-act="clear">Reset all</button>'))}
   </div><input id="i_file" type="file" accept=".json,application/json" class="hidden" aria-label="Backup file">
-    <p class="mu" style="margin-top:10px;font-size:11px">Everything stays on this device. The SQL engine and Python runtime are downloaded once from public CDNs and then cached for offline use; videos always need a connection.</p>
+    <p class="mu" style="margin-top:10px;font-size:11px">What you do here stays on this device and, with Sync on, your other devices. The SQL engine and Python runtime are downloaded once from public CDNs and then cached for offline use; videos always need a connection.</p>
     <div class="mact"><button type="button" class="btn pri" data-act="savedata">Save</button></div>`);
 }
 /* ================= daily review: a script to read over at the end of each study day =================
@@ -4601,7 +4601,7 @@ function review(day){
   const fails=id=>E1.filter(e=>e.lesson===id&&e.kind!=='self'&&!e.ok).length;
   // the day
   let p=`<p>On <b>${pd(day).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</b>${S.track==='all'?'':` (${TR[S.track].n} only)`} `+
-    (S1.length?`I studied <b>${mins(min)}</b> in ${S1.length===1?'one session':pl(S1.length,'session')}, ${min>=g?`<b class="grn">meeting my ${g}-minute goal</b>`:`<b class="amb">${mins(g-min)} short</b> of my ${g}-minute goal`}.`:'no study session was timed, but I did work on lessons.')+'</p>';
+    (S1.length?`I studied <b>${mins(min)}</b> in ${S1.length===1?'one session':pl(S1.length,'session')}, ${min>=g?`<b class="grn">meeting my ${g}-minute goal</b>`:day===today()?`with <b>${mins(g-min)} to go</b> to my ${g}-minute goal`:`<b class="amb">${mins(g-min)} short</b> of my ${g}-minute goal`}.`:'no study session was timed, but I did work on lessons.')+'</p>';
   if(W.length)p+=`<p>I worked on ${list(W.map(lt))}${done.length?`, and completed ${done.length===W.length?(done.length===1?'it':'all of them'):list(done.map(l=>`<b>${esc(l.title)}</b>`))}`:`, but didn't complete ${W.length===1?'it':'any of them'} yet`}.</p>`;
   if(RV.length)p+=`<p>${rd.length?`I reviewed ${list(rd.map(([l,r])=>`<b>${esc(l.title)}</b> (${r>0?'got it':'not yet'})`))}`:''}${rs.length?`${rd.length?', and ':'I '}skipped the review of ${list(rs.map(([l])=>`<b>${esc(l.title)}</b>`))}`:''}.</p>`;
   if(gr.length)p+=`<p>I made ${pl(gr.length,'graded attempt')} and ${ok?`${ok} passed (${pct(ok,gr.length)})`:'none passed'}.${done.length===1?` It ${first.length?'went through on the first try':'took more than one try'}.`:done.length?` ${first.length} of the ${done.length} completed lessons went through on the first try (${pct(first.length,done.length)}).`:''}${xp?` I earned <b class="grn">${xp} XP</b>.`:''}</p>`;
@@ -4611,10 +4611,11 @@ function review(day){
   const prev=D.filter(k=>k<day).slice(-14),ap=avg(prev.map(k=>dm[k]||0));
   let st=0;for(let d=day;DS.has(d)&&st<3650;d=addDays(d,-1))st++;
   const LS=LESSONS.filter(l=>tOk(l.t)),dn=LS.filter(l=>progress[l.id]?.done&&progress[l.id].date<=day),X=dn.reduce((a,l)=>a+(progress[l.id].xp||0),0),mx=LS.reduce((s,l)=>s+Math.round(XPL[l.lv]*1.5),0);
-  const ws=monday(day),wk=D.filter(k=>k>=ws&&k<=day).length,wn=diffDays(ws,day)+1;
-  out+=sec('In context',(prev.length&&S1.length?`<p>Over my previous ${pl(prev.length,'study day')} I averaged ${mins(ap)} a day, so this was ${min>ap*1.15?'<b class="grn">more</b> than usual':min<ap*.85?'<b class="amb">less</b> than usual':'<b>about my usual</b>'}.</p>`:prev.length?'':'<p>This is the first study day in my history'+(S.track==='all'?'':' for this track')+', so there is nothing to compare it with yet.</p>')+
+  // the week counts from Monday, or from the first study day in it
+  const ws=monday(day),wf=D[0]>ws?D[0]:ws,wk=D.filter(k=>k>=wf&&k<=day).length,wn=diffDays(wf,day)+1,tw=ws===monday(today())?'this':'that';
+  out+=sec('In context',(prev.length&&S1.length?`<p>Over my previous ${pl(prev.length,'study day')} I averaged ${mins(ap)} a day${day===today()&&min<ap*.85?'':`, so this was ${min>ap*1.15?'<b class="grn">more</b> than usual':min<ap*.85?'<b class="amb">less</b> than usual':'<b>about my usual</b>'}`}.</p>`:prev.length?'':'<p>This is the first study day in my history'+(S.track==='all'?'':' for this track')+', so there is nothing to compare it with yet.</p>')+
     `<p>${st>1?`That makes <b>${st} study days in a row</b>.`:DS.has(addDays(day,-1))?'':'This day started a new streak.'} By the end of it I had completed ${dn.length} of ${LS.length} lessons (${pct(dn.length,LS.length)}), rank <b>${rank(mx?X/mx*maxXP:0)}</b>. `+
-    (wn===1?'It was the first day of the week.':`I studied on ${wk} of the ${wn} days of that week${wn<7?' so far':''}.`)+'</p>');
+    (wn===1?day===ws?`It was the first day of ${tw} week.`:'':`I studied on ${wk} of the ${wn} days ${wf>ws?'since I started':`of ${tw} week${diffDays(ws,day)<6?' so far':''}`}.`)+'</p>');
   // the sessions in order; each attempt goes to the latest session that started before it
   const at=(id,es)=>{const l=LM[id],q=pr(id),parts=[];let f=0;
       es.forEach(e=>{if(e.kind==='self'){parts.push(e.ok?'self-check: got it':'self-check: not yet');return}if(!e.ok){f++;return}parts.push(`${f?pl(f,e.kind==='quiz'?'wrong answer':'failed check')+', then ':''}${e.kind==='quiz'?'the right answer':'a pass'} at ${hm(e.time)}`);f=0});
@@ -4629,13 +4630,13 @@ function review(day){
   if(loose.length){const ids=[...new Set(loose.map(e=>e.lesson))];rows.push(`<li>${S1.length?'Before my first timed session':'Untimed work'} · ${ids.map(id=>esc(LM[id].title)).join(', ')}${sub(ids,loose)}</li>`)}
   out+=sec('How it unfolded',rows.length?`<ol>${rows.join('')}</ol>`:'');
   // what went well
-  const good=[],look=[],before=evs.filter(e=>dayOf(e)<day);
+  const good=[],look=[],before=evs.filter(e=>dayOf(e)<day),T0=new Set([...before.map(e=>LM[e.lesson].t),...ses.filter(s=>dayOf(s)<day).flatMap(s=>s.tracks||[])]);   // T0: the tracks worked on before, a lesson only read through too
   if(first.length)good.push(`${list(first.map(l=>`<b>${esc(l.title)}</b>`))} went through on the first try, with no hint or solution.`);
   if(S1.length&&min>=g)good.push(`I hit my daily goal: ${mins(min)} against ${g}.`);
   if(st>1)good.push(`I kept the streak going (${st} days).`);
   if(rd.length&&rd.every(x=>x[1]>0))good.push(`${rd.length===1?'My review':`All ${rd.length} reviews`} came back to me.`);
   TK.filter(tOk).forEach(t=>{const wt=W.filter(l=>l.t===t);if(!wt.length)return;
-    if(!before.some(e=>LM[e.lesson].t===t))return good.push(`I started the <b>${TR[t].n}</b> track.`);
+    if(!T0.has(t))return good.push(`I started the <b>${TR[t].n}</b> track.`);
     const v=Math.max(...wt.map(l=>l.lv));if(v>1&&!before.some(e=>LM[e.lesson].t===t&&LM[e.lesson].lv>=v))good.push(`${list(wt.filter(l=>l.lv===v).map(l=>`<b>${esc(l.title)}</b>`))} was my first ${LV[v]} lesson in ${TR[t].n}.`);
     for(let v=4;v>=1;v--){const x=tLessons(t).filter(l=>l.lv===v);if(x.every(l=>progress[l.id]?.done&&progress[l.id].date<=day)&&x.some(l=>progress[l.id].date===day)){good.push(`I cleared <b>${LV[v]}</b> in ${TR[t].n}.`);break}}});
   // what to look at: 3+ failed checks on a lesson, a solution viewed, a lesson open 3+ days, a session under 10 minutes, a track left 7+ days
@@ -4646,14 +4647,13 @@ function review(day){
       if(n>=3)look.push(`<b>${esc(l.title)}</b> has been in progress for ${n} days (since ${fdate(f0)}).`)}});
   rd.filter(x=>!x[1]).forEach(([l])=>look.push(`<b>${esc(l.title)}</b> didn't come back to me in review. I'll read it through before it comes round again tomorrow.`));
   S1.filter(s=>s.min<10).forEach(s=>look.push(`The ${hm(s.time)} session lasted only ${mins(s.min)}.`));
-  const T0=new Set([...before.map(e=>LM[e.lesson].t),...ses.filter(s=>dayOf(s)<day).flatMap(s=>s.tracks||[])]);
   TK.filter(t=>tOk(t)&&T0.has(t)&&!W.some(l=>l.t===t)&&!rd.some(([l])=>l.t===t)).forEach(t=>{const last=[...before.filter(e=>LM[e.lesson].t===t).map(dayOf),...ses.filter(s=>dayOf(s)<day&&(s.tracks||[]).includes(t)).map(dayOf)].sort().at(-1),n=diffDays(last,day);
     if(n>=7)look.push(`I haven't touched ${TR[t].n} in ${n} days (last on ${fdate(last)}).`)});
   out+=sec('What went well',ul(good))+sec('What to look at',ul(look));
   // the morning check-in for this date, when there is one
   let ci=UI.checkins().log.find(e=>e.day===day)||null;   // through UI.checkins: typed fields, never stored text as it is
   if(ci){const Q=['','poor','restless','OK','good','great'],E=['','drained','low','steady','good','charged'];
-    out+=sec('My state',`<p>I slept <b>${esc(ci.sleep)} h</b> (${Q[ci.q]||'unrated'} sleep) and my energy was <b>${E[ci.energy]||'unrated'}</b>.${ci.sleep<7&&S1.length&&min<g?' Short sleep on a short study day: worth watching if it repeats.':''}</p>`)}
+    out+=sec('My state',`<p>I slept <b>${esc(ci.sleep)} h</b> (${Q[ci.q]||'unrated'} sleep) and my energy was <b>${E[ci.energy]||'unrated'}</b>.${ci.sleep<7&&S1.length&&min<g&&day<today()?' Short sleep on a short study day: worth watching if it repeats.':''}</p>`)}
   // next up: the same lesson the START button opens
   const nx=S.track==='all'?recommend():nextIn(S.track);
   out+=sec('Next up',nx?`<p>${day===today()?'Next for me':'As things stand now, next for me'} is ${lt(nx)}${progress[nx.id]?.att?`, where I've already made ${pl(progress[nx.id].att,'attempt')}`:''}. Press <b>Start</b> to pick it up.</p>`:`<p>I've completed every ${S.track==='all'?'':TR[S.track].n+' '}lesson. Revisit the ones that took the most attempts.</p>`);
@@ -4663,7 +4663,7 @@ function review(day){
   if(hard&&fails(hard.id))q.push(fails(hard.id)>1?`What did my failed attempts on ${esc(hard.title)} have in common?`:`What did my failed attempt on ${esc(hard.title)} miss?`);
   W.filter(l=>progress[l.id]?.rev).slice(0,1).forEach(l=>q.push(`Could I solve ${esc(l.title)} again from a blank editor?`));
   W.filter(l=>!(progress[l.id]?.done&&progress[l.id].date<=day)).slice(0,1).forEach(l=>q.push(`What's the one step in ${esc(l.title)} I'm still unsure of?`));
-  if(S1.length&&min<g)q.push(`What got in the way of the full ${g} minutes?`);
+  if(S1.length&&min<g)q.push(day===today()?`When will I fit in the last ${mins(g-min)} today?`:`What got in the way of the full ${g} minutes?`);
   q.push('One thing to keep doing tomorrow. One thing to change.');
   out+=sec('Questions to answer',`<ol>${q.map(x=>`<li>${x}</li>`).join('')}</ol>`);
   return out;
@@ -4671,7 +4671,7 @@ function review(day){
 function reviewForm(day){
   const D=rvDays();if(!D.length)return toast('Nothing to review yet');
   day=D.includes(day)?day:rvDefault();const i=D.indexOf(day);
-  openModal(`<div class="rvh"><h3>Daily review · ${pd(day).toLocaleDateString('en-US',{weekday:'short'})}, ${fdate(day)}</h3>
+  openModal(`<div class="rvh"><h3>Daily review · <span class="ui-nb">${pd(day).toLocaleDateString('en-US',{weekday:'short'})}, ${fdate(day)}</span></h3>
     <button type="button" class="btn" data-act="rvgo" data-v="${D[i-1]||''}" ${i>0?'':'disabled'} aria-label="Previous study day">&lt;</button><button type="button" class="btn" data-act="rvgo" data-v="${D[i+1]||''}" ${i<D.length-1?'':'disabled'} aria-label="Next study day">&gt;</button></div>
     <div id="rvb">${review(day)}</div>
     <div class="mact rvf"><button type="button" class="btn" data-act="rvcopy">Copy</button><button type="button" class="btn pri" data-act="close">Done</button></div>`);
@@ -4712,13 +4712,25 @@ async function sample(force){
     if(!ago)min=Math.min(min,Math.floor((now-new Date(d.getFullYear(),m,dd))/6e4)-5);if(min<5)continue;
     let at=new Date(d.getFullYear(),m,dd,rnd()<.35?ri(6,8):ri(18,21),ri(0,59)).getTime();if(!ago)at=Math.min(at,now-(min+5)*6e4);
     const rv=ago?dueList(k).slice(0,3).map(x=>x.l):[];rv.forEach(x=>pr(x.id).sr={...progress[x.id].sr,[k]:rn2()<.85?1:0});
-    sessions.push({id:uid(),time:new Date(at).toISOString(),min,lessons:[...rv.map(x=>x.id),l.id],tracks:[...new Set([...rv.map(x=>x.t),l.t])]});
-    let mm=Math.min(min-1,ri(5,12));const kind=TR[l.t].run?'check':'quiz',ev=ok=>{p.att++;events.push({id:uid(),time:new Date(at+mm*6e4).toISOString(),lesson:l.id,kind,ok});mm=Math.min(min-1,mm+ri(3,9))};
+    sessions.push({id:'smp'+uid(),time:new Date(at).toISOString(),min,lessons:[...rv.map(x=>x.id),l.id],tracks:[...new Set([...rv.map(x=>x.t),l.t])]});
+    let mm=Math.min(min-1,ri(5,12));const kind=TR[l.t].run?'check':'quiz',ev=ok=>{p.att++;events.push({id:'smp'+uid(),time:new Date(at+mm*6e4).toISOString(),lesson:l.id,kind,ok});mm=Math.min(min-1,mm+ri(3,9))};
     for(let f=fin?cur.fails-p.att:Math.min(cur.fails-p.att,Math.ceil(cur.fails/cur.days));f>0;f--)ev(false);
     if(fin){p.hint=cur.hint;ev(true);p.done=true;p.first=p.att===1&&!p.hint&&!p.rev;p.xp=Math.round(XPL[l.lv]*(p.first?1.5:1));p.date=k;cur=null}
   }
   settings.last=cur?.l.id||null;save();S.sel=null;S.range='all';S.page=1;closeModal();render();toast('Sample loaded')
 }
+// the sample taken out again (UI.sampled, ARCHITECTURE.md 2oo): its sessions and checks, and the lessons it finished or
+// started. A lesson stays when I finished it myself (a right answer of mine on the day it was done), and one still open
+// keeps my own tries; drafts and pinned videos stay. Returns the way back
+UI.sampled({app:'learn',what:['session and check','sessions and checks'],also:'the lessons it finished',close:()=>closeModal(),take(){
+  const x=UI.sampleIn('learn',[...sessions,...events]),was={progress,sessions,events,plan:settings.plan,last:settings.last},mine=r=>!x.ids.has(r.id),show=()=>{save();S.x={};S.sel=null;S.range='all';S.page=1;render()};
+  events=events.filter(mine);sessions=sessions.filter(mine);
+  progress=Object.fromEntries(Object.entries(progress).map(([id,p])=>{const E=events.filter(e=>e.lesson===id);
+    return p.done?E.some(e=>e.ok&&dayOf(e)===p.date)?[id,p]:null:E.length?[id,{...p,att:E.length}]:null}).filter(Boolean));
+  settings.plan=null;if(!progress[settings.last])settings.last=null;show();
+  return()=>{const S1=new Set(was.sessions.map(r=>r.id)),E1=new Set(was.events.map(r=>r.id));
+    sessions=[...was.sessions,...sessions.filter(r=>!S1.has(r.id))];events=[...was.events,...events.filter(r=>!E1.has(r.id))];progress={...was.progress,...progress};settings.plan=was.plan;settings.last??=was.last;show()};
+}});
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function exportCSV(){
   const q=s=>/[",\n]/.test(s=String(s??''))?`"${s.replace(/"/g,'""')}"`:s,st=stats();
@@ -4815,6 +4827,9 @@ document.addEventListener('click',async e=>{
   await A[b.dataset.act]?.();
 });
 
+// TODAY's plan card: what START would begin now (ui.js keeps it fresh after every save); before the first paint, so
+// Up next is today's from the start (ui.js upNext)
+UI.planner('learn',[K.p,K.e,K.s,K.c],planRows);
 render();
 // a phone keeps the app in memory overnight: a new day redraws today, the week and the plan, and the calendar moves on to
 // the new month when it was showing the old one
@@ -4823,9 +4838,11 @@ const roll=()=>{const t=today(),o=pd(RD);if(t===RD)return;if(S.month.getFullYear
 setInterval(roll,6e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden)roll()});
 if(new URLSearchParams(location.search).has('start')){history.replaceState(null,'',location.pathname);sessionForm()}
 // a study session logged from another app (REWIRE) lands in storage while this page is open: pick it up instead of overwriting it
-addEventListener('storage',e=>{if(e.key===K.s){sessions=fixS(load(K.s,[]));render();UI.replan()}});
-// TODAY's plan card: what START would begin now (ui.js keeps it fresh after every save)
-UI.planner('learn',[K.p,K.e,K.s,K.c],planRows);
+// and LEARN open twice (TODAY and its own tab): what the other one saves is taken in here, or this one's next save would
+// put its older lessons, answers and plan back over it
+const FROM={[K.p]:()=>{progress=load(K.p,{})},[K.e]:()=>{events=load(K.e,[])},[K.s]:()=>{sessions=fixS(load(K.s,[]))},[K.d]:()=>{drafts=load(K.d,{})},[K.v]:()=>{videos=load(K.v,{})},
+  [K.c]:()=>{settings=Object.assign({goal:30,focus:25,last:null},load(K.c,{}))}};
+let fromT=0;addEventListener('storage',e=>{if(!FROM[e.key])return;FROM[e.key]();tidy();clearTimeout(fromT);fromT=setTimeout(()=>{render();UI.replan()},50)});
 // another ISIONXXX app can send you straight to an action here (REWIRE's LOG buttons): #do=<action> or a message
 // 'today' (from TODAY's rings and timeline): drop any card filters and show just today, as a chip you can clear
 function doAct(a){if(!/^\w+$/.test(a||''))return;if(a==='today'){const t=new Date();S.x={};S.sel=today();S.month=new Date(t.getFullYear(),t.getMonth(),1);S.page=1;render();return}const b=document.querySelector(`[data-a="${a}"],[data-act="${a}"]`);if(b)b.click()}
@@ -4847,7 +4864,7 @@ function heroToday(){
   const tile=(k,label,x,sub,tone='')=>({label,value:fmin(x.tot),tone,sub,attrs:{'data-act':'rng','data-v':k,'aria-label':`${label}: ${fmin(x.tot)} studied. Show ${label.toLowerCase()} below`},on:!S.sel&&S.range===k});
   return UI.hero({key:'learn',title:'Today',sub:min>=goal?"Today's goal done ✓":`${goal-min} min to today's goal${st?` · ${st}-day streak`:''}`,
     // today's XP sits in the Today tile, so this hero is laid out like every app's (no number in the corner)
-    stats:[tile('today','Today',td,td.ses.length||td.done.length?`${pl(td.ses.length,'session')} · ${pl(td.done.length,'lesson')} done${xp?` · +${xp} XP`:''}`:'not studied yet',min>=goal?'pos':''),
+    stats:[tile('today','Today',td,td.ses.length||td.done.length?[td.ses.length?pl(td.ses.length,'session'):'',td.done.length?`${pl(td.done.length,'lesson')} done`:'',xp?`+${xp} XP`:''].filter(Boolean).join(' · '):'not studied yet',min>=goal?'pos':''),
       tile('week','Week',wk,`${pl(wk.days,'day')} studied`),
       tile('month','Month',mo,`${pl(mo.done.length,'lesson')} done`),
       tile('year','Year',yr,`${pl(yr.done.length,'lesson')} done`)],
