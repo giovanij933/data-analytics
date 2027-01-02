@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-vtbDO042/giDCdir93hkeyV4AKDZVdbSINpMjwkQBns=' 'sha256-0ELJV3WYGOgYiK7c6XiNXrUkDq07EJj///O5ziCBggc=' https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/ https://cdn.jsdelivr.net/pyodide/v0.26.4/full/ 'wasm-unsafe-eval'; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-vtbDO042/giDCdir93hkeyV4AKDZVdbSINpMjwkQBns=' 'sha256-IvzeWx853UU8Q/Z4VevjozPmzNAusH4xxx3tXM53onE=' https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/ https://cdn.jsdelivr.net/pyodide/v0.26.4/full/ 'wasm-unsafe-eval'; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -66,7 +66,7 @@ body ::selection{background:var(--accent);color:var(--on-accent)}
 .card{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
 .ban{flex-direction:row;align-items:center;justify-content:space-between;gap:16px;padding:16px;margin-bottom:12px;flex-wrap:wrap;border-color:var(--border)}
 .bd{padding:16px;flex:1;display:flex;flex-direction:column}
-.ft{border-top:1px solid var(--line);padding:10px 16px;display:flex;justify-content:space-between;font-size:11px;color:var(--mu);gap:10px;flex-wrap:wrap;align-items:center}
+.ft{border-top:1px solid var(--line);padding:12px 20px;display:flex;justify-content:space-between;font-size:11px;color:var(--mu);gap:10px;flex-wrap:wrap;align-items:center}
 .card h3{font-size:15px;font-weight:600;color:var(--text-primary);margin-bottom:12px}
 .lbl{font-size:12px;color:var(--mu)}
 .big{font-size:22px;font-weight:600;margin:2px 0 8px}
@@ -94,7 +94,8 @@ body ::selection{background:var(--accent);color:var(--on-accent)}
 .cell.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .cell small{font-size:10px;color:var(--mu)}
 .cell.wk{border:1px dashed var(--line2);background:var(--raised);color:var(--mu);cursor:default}
-.cell.wk b{font-size:11px}
+.cell.wk b{font-size:11px}.cell .cs{display:none}.cell b>span.cl,.cell b>span.cs{color:inherit}
+@media(max-width:640px){.cell .cl{display:none}.cell .cs{display:inline}}
 .cdots{display:flex;gap:2px}.cdots i{width:5px;height:5px}
 .calft{padding:10px 16px}
 /* the calendar card's frame, the same as JOURNAL's, MIND's, TRAINING's and REWIRE's (ARCHITECTURE.md 2n): counts on the
@@ -135,7 +136,7 @@ hr{border:0;border-top:1px solid var(--line);margin:4px 0 8px}
 .ks{display:flex;gap:22px;flex-wrap:wrap}
 .ks div{font-size:12px;color:var(--mu);display:flex;flex-direction:column;gap:2px}
 .ks b{font-size:13px;color:var(--tx);letter-spacing:0;text-transform:none}
-.radar{width:100%;max-width:230px;height:auto;margin:0 auto;display:block}
+.radar{width:100%;max-width:320px;height:auto;margin:0 auto;display:block}
 svg text{font-family:var(--f)}
 
 /* table */
@@ -149,7 +150,7 @@ th{font-size:12px;font-weight:500;color:var(--mu)}
 td .acts button{width:24px;height:24px;border:1px solid var(--line2);color:var(--tx);display:inline-flex;align-items:center;justify-content:center}
 td .acts button:hover{border-color:var(--accent);color:var(--accent-text)}
 .acts svg{width:13px;height:13px}
-.th{display:flex;align-items:flex-start;gap:12px;padding:16px 16px 4px}   /* title on the same line as every other card title */
+.th{display:flex;align-items:flex-start;gap:12px;padding:0 0 4px}   /* title on the same line as every other card title */
 .th h3{margin:0;flex:1}
 .dim{color:var(--mu)}
 /* table pager, as in the other apps */
@@ -172,7 +173,7 @@ td .acts button:hover{border-color:var(--accent);color:var(--accent-text)}
 .fg .ck label,.ck label{flex-direction:row;align-items:center;gap:6px;color:var(--tx);text-transform:none;letter-spacing:0;font-size:12px}
 .ck input{width:auto;accent-color:var(--accent)}
 .full{grid-column:1/-1}
-.mact{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.mact{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
 .ui-set input{flex:none;width:84px;background:var(--bg);border:1px solid var(--line2);padding:7px 10px;text-align:right}
 .ui-set input:focus{border-color:var(--accent);outline:0}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px}.kv span{color:var(--mu)}
@@ -199,8 +200,6 @@ a.btn{text-decoration:none}
 .btn:disabled{opacity:.5;cursor:default}
 .btn:disabled:hover{border-color:var(--line2);color:inherit}
 .btn.xs{padding:4px 8px;font-size:11px}
-.btn.yt{border-color:var(--error-line);color:var(--error-text)}
-.btn.yt:hover{border-color:var(--r);color:var(--error-text)}
 
 /* tracks + lists */
 .tk{padding:10px 0;border-bottom:1px solid var(--line)}
@@ -213,48 +212,59 @@ a.btn{text-decoration:none}
 /* code */
 pre,.ed{font:12.5px/1.55 var(--ui-mono)}
 /* code and result blocks scroll sideways on a phone: each one carries tabindex="0" so a keyboard can reach and scroll it */
-pre{background:var(--bg);border:1px solid var(--line);padding:12px 14px;overflow:auto;color:var(--tx);white-space:pre;tab-size:2}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;overflow:auto;color:var(--tx);white-space:pre;tab-size:2}
 .ed{width:100%;min-height:170px;background:var(--raised);border:1px solid var(--line2);padding:12px 14px;color:var(--tx);caret-color:var(--accent);resize:vertical;tab-size:2;white-space:pre;overflow:auto}
 .ed:focus{border-color:var(--accent);outline:0}
 .codeh{display:flex;align-items:center;gap:8px;margin:16px 0 6px;font-size:12px;color:var(--mu)}
-.codeh b{flex:1;font-weight:500;color:var(--text-primary)}
-.rt{border-collapse:collapse;font:12px var(--f);width:auto}
-.rt th,.rt td{border:1px solid var(--line2);padding:5px 9px;text-align:left;white-space:nowrap}
+.codeh b{flex:1;font-weight:500;color:var(--text-primary)}.lvb .codeh b{font-size:15px;font-weight:600}
+.rt{border-collapse:collapse;font:13px var(--f);width:auto}
+.rt th,.rt td{border-bottom:1px solid var(--line2);padding:6px 12px;text-align:left;white-space:nowrap}.rt tbody tr:last-child td{border-bottom:0}
 .rt th{background:var(--border-soft);color:var(--mu);font-weight:500;font-size:11px;letter-spacing:.03em}
-.outw{max-height:320px;overflow:auto;margin-top:8px}
-.fb{border:1px solid;padding:10px 12px;margin-top:10px;line-height:1.5}
+.outw{max-height:320px;width:fit-content;max-width:100%;overflow:auto;margin-top:12px;border:1px solid var(--line2);border-radius:14px}
+.fb{border:1px solid;border-radius:14px;padding:11px 14px;margin-top:12px;line-height:1.5}
 .fb.ok{background:var(--success-soft);border-color:var(--success-line);color:var(--success-text)}
 .fb.no{background:var(--error-soft);border-color:var(--error-line);color:var(--error-text)}
-.fb.info{background:var(--bg);border-color:var(--line2);border-left:2px solid var(--info);color:var(--tx)}
+.fb.info{background:var(--card);border-color:var(--line2);color:var(--tx)}
 
 /* watch */
-.watch{background:var(--bg);border:1px solid var(--line);border-left:2px solid var(--r);padding:12px 14px;margin-top:16px}
+.watch{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:18px}
 .watch .codeh{margin-top:0}
-.vid{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#000;border:1px solid var(--line);margin:8px 0 10px}
+.vid{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#000;border:1px solid var(--line);border-radius:12px;margin:8px 0 10px}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vpin{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
-.vpin input{flex:1;min-width:200px;background:var(--bg);border:1px solid var(--line2);padding:7px 10px}
+.vpin{display:flex;align-items:center;gap:8px;margin-top:10px}
+.vpin input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line2);padding:7px 10px}
 .vpin input:focus{border-color:var(--accent);outline:0}
 
-/* lesson overlay */
-.po{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;justify-content:center;padding:0 max(16px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));overflow:auto;-webkit-overflow-scrolling:touch}
-.lv{width:100%;max-width:860px}
-.lvh{position:sticky;top:0;background:var(--glass-sheet);backdrop-filter:var(--glass-sheet-filter);-webkit-backdrop-filter:var(--glass-sheet-filter);z-index:3;padding:calc(12px + env(safe-area-inset-top)) 0 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
-.lvh .btn{min-height:34px}
-.stime{font-size:13px;font-weight:600;color:var(--text-primary);min-width:52px}
-.lvb{padding:18px 0 40px}
-.lvb h2{font-size:18px;font-weight:600;letter-spacing:.02em;margin:6px 0 12px}
-.lvb p.learn{font-size:14px;line-height:1.65;margin-bottom:10px}
+/* Your data: a table's source, its columns, then notes on them */
+.sch{white-space:normal}.sch>*{display:block}.sch>*+*{margin-top:8px}html body .sch .ui-segs{--sg:1.8em}
+/* the lesson view: a page over the app. .lv grows with its lesson (stretched to the window's height, its bar let go
+   after one screen: the clock, Close and a session's buttons scrolled away) */
+.po{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;justify-content:center;align-items:flex-start;padding:0 max(16px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));overflow:hidden auto;scroll-padding:76px 0 110px;-webkit-overflow-scrolling:touch}
+.lv{width:100%;max-width:860px;min-height:100%;display:flex;flex-direction:column}
+/* the bar's glass runs from one side of the window to the other, not only over the lesson's column */
+.lvh{position:sticky;top:0;flex:none;z-index:3;padding:calc(12px + env(safe-area-inset-top)) 0 12px;display:flex;align-items:center;gap:8px}
+.lvh::before{content:'';position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:var(--glass-sheet);backdrop-filter:var(--glass-sheet-filter);-webkit-backdrop-filter:var(--glass-sheet-filter);border-bottom:1px solid var(--line)}
+.lvh .btn{min-height:34px}.lvh>.ar{border-radius:999px;border-color:transparent;background:var(--fill)}
+.lvh>.mu{font-size:13px;white-space:nowrap}
+.stime{font-size:13px;font-weight:600;color:var(--text-primary);min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+.lvb{padding:18px 0 40px;flex:1 0 auto;min-width:0}
+.lvb h2{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:6px 0 12px;text-wrap:balance}
+.lvb h2:has(+.lvx){margin-bottom:2px}.lvx{font-size:13px;color:var(--mu);margin:0 0 14px}
+.lvb p.learn{font-size:15px;line-height:1.6;margin-bottom:12px}
 /* code inside a sentence: the lesson's own font and size (a bare code tag falls back to the browser's smaller monospace) */
 .lvb code{font-family:var(--ui-mono);font-size:.92em;background:var(--border-soft);padding:0 .25em;border-radius:3px}
-.task{background:var(--card);border:1px solid var(--line);border-left:2px solid var(--info);padding:12px 14px;line-height:1.6;margin-top:18px}
-.task b{color:var(--text-primary)}
-.opts{display:grid;gap:6px;margin-top:10px}
-.opt{text-align:left;border:1px solid var(--line2);padding:11px 14px;background:var(--bg);line-height:1.5}
+.task{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;font-size:15px;line-height:1.55;margin-top:18px}
+.task b{color:var(--text-primary)}.task>b:first-child{font-size:13px;color:var(--accent-text)}.task+.ed{margin-top:10px}
+.tn{display:block;margin-top:6px;font-size:13px;line-height:1.45;color:var(--mu)}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opts>.opt{text-align:left;border:1px solid var(--line2);border-radius:16px;padding:12px 16px;background:var(--bg);font-size:15px;line-height:1.45}
 .opt:hover{border-color:var(--accent)}
 .opt.right{border-color:var(--g);background:var(--success-soft)}
 .opt.wrong{border-color:var(--r);background:var(--error-soft)}
 .lnav{display:flex;gap:8px;justify-content:space-between;margin-top:24px;flex-wrap:wrap}
+/* today's session: what moves you on is on screen once, and always. A computer has it in the bar at the top, a phone
+   along the bottom, in the thumb's reach, like the other apps' sessions */
+.lnav.st{display:none}
 .ltrk{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px;margin-top:8px}
 .li{text-align:left;border:1px solid var(--line2);padding:9px 12px;background:var(--bg);font-size:12px;display:flex;gap:8px;align-items:center}
 .li:hover{border-color:var(--accent)}
@@ -269,7 +279,7 @@ pre{background:var(--bg);border:1px solid var(--line);padding:12px 14px;overflow
 .spl{display:grid;gap:6px;margin:12px 0}
 .spi{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:9px 12px;border:1px solid var(--line2);background:var(--bg);border-radius:var(--g-r3,0)}
 .spi>i{font-style:normal;color:var(--mu);font-size:11px}
-.spi b{font-weight:500}.spi small{display:block;color:var(--mu);font-size:11px;margin-top:3px}
+.spi b{font-weight:500}.spi small{display:block;color:var(--mu);font-size:12px;margin-top:3px}.spi .ui-part:has(>.spm){display:none}
 .spi em{font-style:normal;color:var(--mu);font-size:11px;white-space:nowrap}
 .spi .tag{font-size:11px;color:var(--text-secondary);margin-right:6px}
 .spi .pill{margin-right:4px}
@@ -303,26 +313,36 @@ pre{background:var(--bg);border:1px solid var(--line);padding:12px 14px;overflow
 .ssn{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .rvp{margin-top:0;margin-bottom:14px}
 .rvn{margin:4px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.rvn summary{cursor:pointer;padding:10px 0;font-size:12px;color:var(--mu)}
+.rvn summary{cursor:pointer;padding:12px 0;font-size:13px;color:var(--mu)}
 .rvn summary:hover{color:var(--accent-text)}.rvn[open]{padding-bottom:12px}
 .ft .nx{display:block;margin-top:3px}
 .box.ssm .mact{position:sticky;bottom:-20px;z-index:1;margin:14px -20px -20px;padding:12px 20px;background:var(--glass-sheet);backdrop-filter:var(--glass-sheet-filter);-webkit-backdrop-filter:var(--glass-sheet-filter);border-top:1px solid var(--g-line,var(--line))}
 
 @media(max-width:1000px){.g4{grid-template-columns:1fr 1fr}.gm,.g3{grid-template-columns:1fr}}
+@media(min-width:1001px) and (max-width:1279px){html body .card .big.lvb{font-size:2.1vw}}   /* four figures on one line in a quarter of the row */
 @media(max-width:560px){
   body{padding-left:10px;padding-right:10px}
   .g4,.fg{grid-template-columns:1fr}.rosetta{grid-template-columns:minmax(0,1fr)}
   .sel{min-width:0;flex:1}.ctx{width:100%}
   .cell{min-height:50px;padding:3px}.cell small{display:none}.cell b{font-size:10px}
   .ed,.fg input,.fg select,.fg textarea,.vpin input,.ui-set input{font-size:16px}
-  .lvb h2{font-size:16px}
-  .lvh .ssn{order:9;flex-basis:100%;justify-content:flex-end}.lvh .sdots{display:none}
-  .spi{grid-template-columns:14px minmax(0,1fr);padding:9px 10px}.spi em{grid-column:2}.spi:has(.cp-mini)>em{padding-left:66px}
+  .lvh .ssn,.lvh .sdots,.lvh .wd{display:none}
+  html body .lvh>.ar{width:34px;padding:0;justify-content:center}
+  .po:has(.lnav.st){padding-bottom:0}
+  .lnav.st{display:block;position:sticky;bottom:0;z-index:2;flex:none;margin:0 -16px;padding:22px 16px calc(env(safe-area-inset-bottom) + 18px);background:linear-gradient(transparent,var(--bg) 40%)}
+  .lnav.st .ssn{flex-wrap:nowrap;gap:10px}
+  html body .lnav.st .ssn>.btn{flex:1 1 0;justify-content:center;height:auto;min-height:54px;font-size:17px;font-weight:600;letter-spacing:0}
+  html body .lnav.st .ssn>.btn[data-v="-1"]{flex:0 0 auto;padding:0 12px;border-color:transparent;background:none;color:var(--text-secondary)}
+  .lnav:not(.st)>.btn{flex:1 1 0;min-width:0;justify-content:center;text-align:center}
+  .lvb .mact>.btn{flex:1 1 calc(50% - 4px);justify-content:center;text-align:center}.lvb .mact>span{flex:1 0 100%}
+  .lvb :is(.mact,.lnav)>.btn:not(.xs){font-size:15px;font-weight:600;letter-spacing:0}
+  .spi{grid-template-columns:14px minmax(0,1fr);padding:11px 12px}.spi em{display:none}.spi .ui-part:has(>.spm){display:inline-block}
 }
 h1.brand{margin:0}
 .cell span{color:var(--text-secondary)}
 .cell.on span,.cell.on small{color:var(--tx)}
-@media (prefers-reduced-transparency:reduce){.lvh,.box.ssm .mact{background:var(--float-solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (pointer:coarse){.lvb .kb{display:none}}
+@media (prefers-reduced-transparency:reduce){.lvh::before,.box.ssm .mact{background:var(--float-solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
 </head>
 <body>
@@ -3781,7 +3801,7 @@ const DATA=(()=>{
   return{sql,tab,src,json:JSON.stringify(export_),logs:logs.join('\n')};
 })();
 // the Tables panel: each table, where its rows came from, and its columns
-const SCHEMA=Object.entries(TBL).map(([t,d])=>[t,`${DATA.src[t]?`your ${DATA.src[t]} log`:`sample (log 5+ in ${d.app} to use yours)`} · ${DATA.tab[t].length} rows\n${d.c.map(([n,y])=>`${n} ${y}`).join(' · ')}\n${d.about}`]);
+const SCHEMA=Object.entries(TBL).map(([t,d])=>[t,[DATA.src[t]?`your ${DATA.src[t]} log`:`sample (log 5+ in ${d.app} to use yours)`,`${DATA.tab[t].length.toLocaleString('en-US')} rows`],d.c.map(c=>c.join(' ')),d.about]);
 
 /* ================= storage ================= */
 const K={p:'xl.progress.v1',e:'xl.events.v1',s:'xl.sessions.v1',d:'xl.drafts.v1',c:'xl.settings.v1',v:'xl.videos.v1'};
@@ -3829,14 +3849,17 @@ const FMT={dmy:new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year
 const fdate=s=>FMT.dmy.format(pd(s));
 const fsd=s=>FMT.nd.format(pd(s));
 const fnum=v=>FMT.n1.format(+v);
-const fmin=m=>{m=Math.round(m||0);return m>=60?`${Math.floor(m/60)}h${m%60?` ${m%60}m`:''}`:`${m}m`};
+// in a calendar's cell, 36 px wide on a phone: 1.5h there, 1h 31m where it fits
+const fcell=m=>`<span class="cl">${fmin(m)}</span><span class="cs">${m<59.5?Math.round(m)+'m':+(m/60).toFixed(1)+'h'}</span>`;
+const fmin=m=>{m=Math.round(m||0);return m>=60?`${Math.floor(m/60)}h${m%60?` ${m%60}m`:''}`:`${m} min`};
 const mmss=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600);return h?`${h}:${pad(Math.floor(s%3600/60))}:${pad(s%60)}`:`${Math.floor(s/60)}:${pad(s%60)}`};
 const pct=(a,b)=>b?Math.round(a/b*100)+'%':'0%';
+const n0=n=>Math.round(n).toLocaleString('en-US');
 const pls=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
 const dago=d=>{const n=diffDays(d,today());return n<=0?'today':n===1?'yesterday':n+' days ago'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const toast=m=>{const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2800)};
-const CV={grn:'var(--g)',red:'var(--r)',amb:'var(--a)','':'transparent'};
+const CV={grn:'var(--g)',red:'var(--r)',amb:'var(--a)','':'var(--border)'};
 const pr=id=>progress[id]||(progress[id]={att:0,hint:0,rev:0,done:false,first:false,xp:0,date:null});
 const isDone=id=>!!progress[id]?.done;
 const tLessons=t=>LESSONS.filter(l=>l.t===t);
@@ -3948,7 +3971,7 @@ function compare(u,s,ordered){
 const resTable=r=>{if(!r||!r.cols.length)return'<div class="mu" style="font-size:12px;margin-top:8px">(no rows returned)</div>';
   const rows=r.rows.slice(0,200);
   return`<div class="outw" tabindex="0" role="region" aria-label="Result rows"><table class="rt"><thead><tr>${r.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(x=>`<tr>${x.map(v=>`<td>${v==null?'<span class="mu">NULL</span>':esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-  <div class="mu" style="font-size:11px;margin-top:4px">${r.rows.length} row${r.rows.length===1?'':'s'}${r.rows.length>200?' (showing 200)':''}</div>`};
+  <div class="mu" style="font-size:12px;margin-top:6px">${r.rows.length} row${r.rows.length===1?'':'s'}${r.rows.length>200?' (showing 200)':''}</div>`};
 
 /* ================= audio ================= */
 let AC=null;
@@ -4030,11 +4053,11 @@ function area(series,color,{tgt,max,at,run}={}){
 }
 function bars(vals,{labels,max,cols,at}={}){
   if(!vals.length||!Math.max(...vals))return'<div class="empty">No data in range</div>';
-  const W=400,H=200,p=labels?30:14,mx=max||Math.max(1,...vals)*1.08,n=vals.length,slot=(W-20)/n,bw=Math.min(slot*.66,300),id='b'+uid(),Y=v=>H-p-v/mx*(H-p-14);
+  const W=400,H=200,p=14,mx=max||Math.max(1,...vals)*1.08,n=vals.length,slot=(W-20)/n,bw=Math.min(slot*.66,300),id='b'+uid(),Y=v=>H-p-v/mx*(H-p-14);
   // with at(i), each bar gets a full-height column to click or hover, and dims unless it's the one chosen (m.off)
   const rects=vals.map((v,i)=>{const x=10+i*slot+(slot-bw)/2,y=Y(v),m=at&&at(i);
-    return`<rect${m&&m.off?' class="off"':''} x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1,H-p-y).toFixed(1)}" style="fill:${cols?cols[i]:'var(--accent)'}"/>${labels?`<text x="${(x+bw/2).toFixed(1)}" y="${H-10}" text-anchor="middle" font-size="10" style="fill:var(--text-secondary)">${labels[i]}</text>`:''}${m?`<path d="M${(10+i*slot).toFixed(1)} 0h${slot.toFixed(1)}v${H}h-${slot.toFixed(1)}z"${hit(m)}`:''}`}).join('');
-  return`<svg class="chart" viewBox="0 0 ${W} ${H}" ${labels?'':'preserveAspectRatio="none"'}>${rects}</svg>`;
+    return`<rect${m&&m.off?' class="off"':''} x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1,H-p-y).toFixed(1)}" style="fill:${cols?cols[i]:'var(--accent)'}"/>${m?`<path d="M${(10+i*slot).toFixed(1)} 0h${slot.toFixed(1)}v${H}h-${slot.toFixed(1)}z"${hit(m)}`:''}`}).join('');
+  return`<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${rects}</svg>${labels?`<div class="ui-xl${n>5?' wks':''}">${labels.map(l=>`<span>${l}</span>`).join('')}</div>`:''}`;
 }
 function radar(labels,vals,tips=[]){
   const n=labels.length,cx=160,cy=124,R=76,A=labels.map((_,i)=>(-90+i*360/n)*Math.PI/180);
@@ -4042,7 +4065,7 @@ function radar(labels,vals,tips=[]){
   const poly=f=>A.map((_,i)=>pt(i,f(i)).map(x=>x.toFixed(1)).join(',')).join(' ');
   // a label at the side goes on two short lines ("Tableau" / "core"): on one line it ran off the edge of the chart on a phone
   const lab=labels.map((l,i)=>{const[x,y]=pt(i,1.22),c=Math.cos(A[i]),sp=l.indexOf(' '),two=sp>0&&Math.abs(c)>=.2;
-    return`<text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="${Math.abs(c)<.2?'middle':c>0?'start':'end'}">${two?`<tspan x="${x.toFixed(1)}" dy="-5">${l.slice(0,sp)}</tspan><tspan x="${x.toFixed(1)}" dy="11">${l.slice(sp+1)}</tspan>`:l}${tips[i]?`<title>${esc(tips[i])}</title>`:''}</text>`}).join('');
+    return`<text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="${Math.abs(c)<.2?'middle':c>0?'start':'end'}">${two?`<tspan x="${x.toFixed(1)}" dy="-.5em">${l.slice(0,sp)}</tspan><tspan x="${x.toFixed(1)}" dy="1.15em">${l.slice(sp+1)}</tspan>`:l}${tips[i]?`<title>${esc(tips[i])}</title>`:''}</text>`}).join('');
   return`<svg class="radar" viewBox="0 0 320 250" font-size="10" letter-spacing=".08em" style="fill:var(--text-secondary)">
     ${[1,.75,.5,.25].map(v=>`<polygon points="${poly(()=>v)}" fill="none" style="stroke:var(--border)"/>`).join('')}
     ${A.map((_,i)=>{const[x,y]=pt(i,1);return`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" style="stroke:var(--border)"/>`}).join('')}
@@ -4140,10 +4163,10 @@ function continueHTML(){
   // today's session, then the reviews waiting
   const what=E?`${E.ok?'<span class="grn">Today\'s session done ✓</span>':'Today\'s session ended'} <span class="mu">· ${E.t}</span>`
     :P?`Today's session: <b>${P.i} of ${P.items.length}</b> done <span class="mu">· next: ${P.items[P.i].k==='r'?'review of ':''}${esc(LM[P.items[P.i].l].title)}</span>`
-    :Q.items.length?`Today: ${L?`${pill(rec.t)} <b>${esc(rec.title)}</b> `:''}<span class="mu">${L&&n?'+ ':''}${n?pls(n,'review')+' · ':L?LV[rec.lv]+' · ':''}~${Q.min} min</span>`
+    :Q.items.length?`Today: ${L?`${pill(rec.t)} <b>${esc(rec.title)}</b> `:''}<span class="mu ui-nb">${L&&n?'+ ':''}${n?pls(n,'review')+' · ':L?LV[rec.lv]+' · ':''}~${Q.min} min</span>`
     :'<span class="grn">Every lesson complete</span>';
   const due=D.length?`<span class="amb">${pls(D.length,'review')} due</span>`:nd?`No reviews due · next ${dl(nd)}`:LESSONS.some(l=>srOf(l.id)?.done)?'No reviews left: every lesson you\'ve completed is learned':'Reviews start the day after you complete a lesson';
-  return`<div class="card"><div class="bd" style="padding-bottom:4px"><h3 style="margin-bottom:6px">Tracks</h3><div class="lbl" style="margin-bottom:8px">Beginner → Intermediate → Advanced → Expert in each track</div>${rows}</div>
+  return`<div class="card"><div class="bd" style="padding-bottom:4px"><h3 style="margin-bottom:6px">Tracks</h3><div class="lbl" style="margin-bottom:8px">Beginner → Intermediate → Advanced → Expert</div>${rows}</div>
     <div class="ft"><span>${what}<span class="mu nx">${due}</span></span>${P&&P.done&&!Q.items.length?'':`<button class="btn" data-act="startnext">&#9654; ${P&&!P.done?'Resume':'Start'} session</button>`}</div></div>`;   // plain, like a track's Start: the header's, always on screen here, is the main one
 }
 function topCards(st,F){
@@ -4158,12 +4181,12 @@ function topCards(st,F){
     ${[1,2,3,4].map(v=>lr(lvd(v),LV[v],lvc(v),'',`lv:${v}`)).join('')}</div>${F}</div>
   <div class="card"><div class="bd"><h3>Accuracy</h3><div class="lbl">First-try completions in range</div><div class="big ${D&&fr>=.6?'grn':''}">${D?`${sa.first} / ${D}`:'—'}</div>
     ${gauge(D?[[fr,'v','first:y',`First try: ${sa.first} lesson${sa.first===1?'':'s'}`],[1-fr,'r','first:n',`Needed more tries: ${D-sa.first}`]]:[],D?pct(sa.first,D):'—','first try')}
-    ${lr('var(--g)','First try (no hint/solution)',sa.first,'','first:y')}${lr('var(--r)','Needed more tries',D-sa.first,'','first:n')}${lr('var(--border)','Help used',`${sa.hints} hint${sa.hints===1?'':'s'} · ${sa.revs} solution${sa.revs===1?'':'s'}`)}</div>${F}</div>
-  <div class="card"><div class="bd"><h3>Study time</h3><div class="lbl">Avg minutes / day</div><div class="big ${st.avgMin>=g?'grn':''}">${fnum(Math.round(st.avgMin))}m</div>
-    ${gauge([[Math.min(1,gf),'v',null,`${Math.round(st.avgMin)}m a day of a ${g}m goal`]],Math.round(gf*100)+'%','of goal')}
+    ${lr('var(--g)','First try, no help',sa.first,'','first:y')}${lr('var(--r)','Needed more tries',D-sa.first,'','first:n')}${lr('var(--border)','Help',[sa.hints&&pls(sa.hints,'hint'),sa.revs&&pls(sa.revs,'solution')].filter(Boolean).join(' · ')||'none')}</div>${F}</div>
+  <div class="card"><div class="bd"><h3>Study time</h3><div class="lbl">Avg minutes / day</div><div class="big ${st.avgMin>=g?'grn':''}">${fnum(Math.round(st.avgMin))} min</div>
+    ${gauge([[Math.min(1,gf),'v',null,`${Math.round(st.avgMin)} min a day of a ${g} min goal`]],Math.round(gf*100)+'%','of goal')}
     ${lr('var(--g)','Total',fmin(st.tot))}${lr('var(--border)','Sessions',st.ses.length)}${lr('var(--border)','Longest session',fmin(st.longest))}</div>${F}</div>
   <div class="card"><div class="bd"><h3>Experience</h3><div class="lbl">Rank · ${S.track==='all'?'all tracks':TR[S.track].n}</div><div class="big ${X>0?'grn':''}">${rank(X/mx*maxXP)}</div>
-    ${gauge([[X/mx,'v',null,`${X} of ${mx} XP`]],X+' XP',`of ${mx}`)}
+    ${gauge([[X/mx,'v',null,`${n0(X)} of ${n0(mx)} XP`]],n0(X)+' XP',`of ${n0(mx)}`)}
     ${TK.map(t=>{const x=xpOf(tLessons(t).filter(l=>VT.lk(l.id)));return lr(x?'var(--g)':'var(--border)',TR[t].n,`${x} XP`,trackLevel(t)?LV[trackLevel(t)].slice(0,3)+'.':'—',`track:${t}`)}).join('')}</div>${F}</div>
   </div>`;
 }
@@ -4213,9 +4236,9 @@ function calendarHTML(){
       if(v){wm+=v;wd++;tm+=v;td++}
       const done=dn[k]||0;
       h+=`<div class="cell${v?' on':''}${k>tk?' fut':''}${S.sel===k?' sel':''}" data-day="${k}" role="button" tabindex="0" aria-pressed="${S.sel===k}" title="${dl(k)}${v?`: ${fmin(v)}`:''} — click to show this day">
-        <span>${d.getDate()}</span>${v?`<b>${fmin(v)}</b><small>${done?done+' done':'&nbsp;'}</small><div class="cdots">${[...(dt[k]||[])].map(t=>`<i style="background:${TR[t].col}"></i>`).join('')}</div>`:''}</div>`;
+        <span>${d.getDate()}</span>${v?`<b>${fcell(v)}</b><small>${done?done+' done':'&nbsp;'}</small><div class="cdots">${[...(dt[k]||[])].map(t=>`<i style="background:${TR[t].col}"></i>`).join('')}</div>`:''}</div>`;
     }
-    h+=`<div class="cell wk">${wd?`<b class="grn">${fmin(wm)}</b><small>${wd} days</small>`:''}</div>`;
+    h+=`<div class="cell wk">${wd?`<b class="grn">${fcell(wm)}</b><small>${pls(wd,'day')}</small>`:''}</div>`;
   }
   // the frame every app's calendar shares: the month's two counts at the right of the title, its buttons and a summary
   // line under the grid
@@ -4240,14 +4263,14 @@ function evalHTML(st){
     ${er('var(--g)','Correct attempts',`${nOk} <span class="mu">· ${pct(nOk,RE.length)}</span>`,'Checks, quiz answers and self-checks that passed','res:ok')}
     ${er('var(--r)','Not yet',`${RE.length-nOk} <span class="mu">· ${pct(RE.length-nOk,RE.length)}</span>`,'Attempts that did not pass yet','res:no')}
     ${Object.entries(LOGK).map(([k,n])=>{const a=KE.filter(e=>e.kind===k),o=a.filter(e=>e.ok).length;return er('var(--border)',n,a.length?`${a.length} <span class="mu">· ${pct(o,a.length)} ✓</span>`:'0',`${n} attempts · share correct`,`kind:${k}`)}).join('')}
-    ${er('transparent','Avg attempts per lesson',att==null?'—':fnum(r1(att)))}
-    ${er(st.hints?'var(--a)':'transparent','Hints used',st.hints)}
-    ${er(st.revs?'var(--a)':'transparent','Solutions viewed',st.revs,'Viewing the solution removes the first-try bonus — try a hint first')}
+    ${er('var(--border)','Avg attempts per lesson',att==null?'—':fnum(r1(att)))}
+    ${er(st.hints?'var(--a)':'var(--border)','Hints used',st.hints)}
+    ${er(st.revs?'var(--a)':'var(--border)','Solutions viewed',st.revs,'Viewing the solution removes the first-try bonus — try a hint first')}
     <h4>Consistency</h4>
-    ${er(st.streak?'var(--g)':'transparent','Study streak',`<span class="${st.streak?'grn':''}">${st.streak} day${st.streak===1?'':'s'}</span>`)}
+    ${er(st.streak?'var(--g)':'var(--border)','Study streak',`<span class="${st.streak?'grn':''}">${st.streak} day${st.streak===1?'':'s'}</span>`)}
     ${er(CV[c(st.days/st.span,.7,.4)],'Days studied',`${st.days} / ${st.span}`)}
-    ${er(st.since==null?'transparent':st.since>2?'var(--a)':'var(--g)','Days since last study',st.since??'—')}
-    ${er('transparent','Last 5 attempts',`<span class="l5">${st.last5.map(e=>`<i title="${esc(LM[e.lesson]?.title)}" style="background:${e.ok?'var(--g)':'var(--r)'}"></i>`).join('')||'—'}</span>`)}
+    ${er(st.since==null?'var(--border)':st.since>2?'var(--a)':'var(--g)','Days since last study',st.since??'—')}
+    ${er('var(--border)','Last 5 attempts',`<span class="l5">${st.last5.map(e=>`<i title="${esc(LM[e.lesson]?.title)}" style="background:${e.ok?'var(--g)':'var(--r)'}"></i>`).join('')||'—'}</span>`)}
   </div></div>`;
 }
 // chart columns → their day (study time per day, accuracy per attempt) or week (XP); the chart leaves its own filter out
@@ -4261,15 +4284,15 @@ function chartsHTML(st,F){
   const acc0=ev=>{let ok=0;return ev.map((e,i)=>{ok+=e.ok?1:0;return Math.round(ok/(i+1)*100)})},gd=sd.evs.filter(e=>e.kind!=='self'),acc=acc0(gd),accF=acc0(st.evs.filter(e=>e.kind!=='self'));
   const tAt=i=>dayAt(days[i],`${dl(days[i])}: ${fmin(trend[i])}`),aAt=i=>{const e=gd[i];return dayAt(dayOf(e),`${dl(dayOf(e))} · ${acc[i]}% so far · ${LM[e.lesson]?.title||'—'} ${e.ok?'✓ correct':'✗ not yet'}`)};   // the share the line draws first: a reading's headline (UI, 2ii)
   return`<div class="grid gm">
-    <div class="card"><div class="bd"><div class="eqh"><div><h3>Study time trend</h3><div class="big" style="font-size:20px">${fmin(st.tot)}</div><div class="lbl" style="margin-top:4px">Dashed = ${settings.goal}m daily goal</div></div>
-      <div class="ks"><div>Sessions<b>${st.ses.length}</b></div><div>Lessons<b class="${st.done.length?'grn':''}">${st.done.length}</b></div><div>XP<b class="grn">+${st.xp}</b></div><div>Success<b>${st.okRate==null?'—':Math.round(st.okRate*100)+'%'}</b></div><div>Streak<b class="${st.streak?'grn':''}">${st.streak}</b></div></div></div>
+    <div class="card"><div class="bd"><div class="eqh"><div><h3>Study time trend</h3><div class="big">${fmin(st.tot)}</div><div class="lbl" style="margin-top:4px">Dashed = ${settings.goal} min daily goal</div></div>
+      <div class="ks"><div>Sessions<b>${st.ses.length}</b></div><div>Lessons<b class="${st.done.length?'grn':''}">${st.done.length}</b></div><div>XP<b class="grn">+${n0(st.xp)}</b></div><div>Success<b>${st.okRate==null?'—':Math.round(st.okRate*100)+'%'}</b></div><div>Streak<b class="${st.streak?'grn':''}">${st.streak}</b></div></div></div>
       ${trend.length>1?area(trend,'var(--accent)',{tgt:settings.goal,at:tAt,run:(a,b,v)=>({title:`${dl(days[a])} – ${dl(days[b-1])}: ${fmin(v)} a day`})}):bars(trend,{at:tAt})}</div>${F}</div>
-    <div class="card"><div class="bd"><h3>XP by week</h3><div class="lbl">Last 8 weeks</div><div class="big">${wk.at(-1).xp} XP <span class="mu" style="font-size:12px;font-weight:500">this week</span></div>
+    <div class="card"><div class="bd"><h3>XP by week</h3><div class="lbl">Last 8 weeks</div><div class="big">${n0(wk.at(-1).xp)} XP <span class="mu" style="font-size:12px;font-weight:500">this week</span></div>
       ${bars(wk.map(w=>w.xp),{labels:wk.map(w=>fsd(w.ws)),at:i=>({a:`data-act="xf" data-v="wk:${wk[i].ws}"`,title:`Week of ${dl(wk[i].ws)}: ${wk[i].xp} XP — click to show this week`,off:xoff('wk:'+wk[i].ws)})})}</div>${F}</div>
   </div>
   <div class="grid g3">
-    <div class="card"><div class="bd"><h3>Mastery map</h3><div class="lbl">Core = Beginner + Intermediate · Adv = Advanced + Expert</div><div class="big">${Math.round(av.reduce((s,x)=>s+x,0)/av.length*100)}%</div>${radar(ax,av,at)}</div>${F}</div>
-    <div class="card"><div class="bd"><h3>Progress by level</h3><div class="lbl">% of lessons completed</div><div class="big">${lvp.join(' / ')}</div>
+    <div class="card"><div class="bd"><h3>Mastery map</h3><div class="lbl">${UI.segs(['Core = Beginner + Intermediate','Adv = Advanced + Expert'])}</div><div class="big">${Math.round(av.reduce((s,x)=>s+x,0)/av.length*100)}%</div>${radar(ax,av,at)}</div>${F}</div>
+    <div class="card"><div class="bd"><h3>Progress by level</h3><div class="lbl">% of lessons completed</div><div class="big lvb">${lvp.join(' / ')}</div>
       ${bars(lvp,{labels:['Beginner','Intermed.','Advanced','Expert'],max:100,cols:LVC.slice(1),at:i=>({a:`data-act="xf" data-v="lv:${i+1}"`,title:`${LV[i+1]}: ${lvp[i]}% complete — click to show only this`,off:xoff('lv:'+(i+1))})})}</div>${F}</div>
     <div class="card"><div class="bd"><h3>Accuracy trend</h3><div class="lbl">Cumulative success rate of attempts in range</div><div class="big">${accF.length?accF.at(-1)+'%':'—'}</div>
       ${acc.length>1?area(acc,'var(--info)',{max:100,at:aAt}):'<div class="empty">Run Check or answer quizzes to see this</div>'}</div>${F}</div>
@@ -4351,7 +4374,7 @@ function cpGuide(id){
   const d=$('#gd'),l=LM[id];if(!window.CPG?.get(id)||!d||!l)return;
   d.innerHTML=`<h3 id="gdt">${esc(l.title)}</h3>${CPG.html(id)}<div class="fa2"><button type="button" class="btn pri" data-gx style="flex:1">Done</button></div>`;
   d.onclick=e=>{if(e.target===d||e.target.closest('[data-gx]'))d.close()};
-  d.showModal();d.querySelector('[data-gx]').focus();
+  UI.openAt(d);
 }
 function openLesson(id){
   const l=LM[id];if(!l)return;if(!CUR)LF=document.activeElement;CUR=id;settings.last=id;save();
@@ -4371,11 +4394,11 @@ function watchHTML(l){
       <div class="mu" style="font-size:12px;line-height:1.5;margin:-2px 0 10px">${esc(C.name)} course${at?` · <b style="color:var(--tx)">${esc(at[1])}</b>`:' · this topic isn\'t in the course, so the searches below find a video for it'}. Pick any video from the playlist menu in the player.</div>`:
       `<div class="mu" style="font-size:12px;line-height:1.5;margin:4px 0 10px">Find a short explainer for this exact topic, then paste its link below to pin it here.</div>`}
     <div class="chips">
-      <a class="btn xs yt" href="${ytSearch(q)}" target="_blank" rel="noopener">Search: ${esc(q)}</a>
-      <a class="btn xs yt" href="${ytSearch(q+' '+YTCH[l.t])}" target="_blank" rel="noopener">+ ${esc(YTCH[l.t])}</a>
+      <a class="btn xs yt" href="${ytSearch(q)}" target="_blank" rel="noopener" title="${esc(q)}" aria-label="Search YouTube: ${esc(q)}">Search YouTube</a>
+      <a class="btn xs yt" href="${ytSearch(q+' '+YTCH[l.t])}" target="_blank" rel="noopener" title="${esc(q+' '+YTCH[l.t])}" aria-label="${esc(YTCH[l.t])} on YouTube: ${esc(q)}">${esc(YTCH[l.t])}</a>
       ${C?`<a class="btn xs yt" href="https://www.youtube.com/playlist?list=${C.list}" target="_blank" rel="noopener">${esc(C.name)} playlist</a>`:`<a class="btn xs yt" href="${ytSearch(YTFULL[l.t])}" target="_blank" rel="noopener">${TR[l.t].n} full course</a>`}
     </div>
-    <div class="vpin"><input id="vurl" placeholder="${v?'Replace with another YouTube link…':'Paste a YouTube link to pin it to this lesson'}" autocomplete="off"><button class="btn xs" data-act="vpin">Pin video</button></div>
+    <div class="vpin"><input id="vurl" placeholder="${v?'Another YouTube link':'Paste a YouTube link'}" aria-label="YouTube link to pin to this lesson" autocomplete="off"><button class="btn xs" data-act="vpin">Pin video</button></div>
   </div>`;
 }
 function drawLesson(){
@@ -4388,24 +4411,24 @@ function drawLesson(){
       <div class="codeh"><b>Example</b>${run?`<button class="btn xs" data-act="runex">&#9654; Run example</button>`:''}<button class="btn xs" data-act="copy" data-v="ex">Copy</button></div>
       <pre id="exCode" tabindex="0">${esc(l.ex)}</pre>
       <div id="exOut"></div>`;
-  $('#po').innerHTML=`<div class="lv"><div class="lvh">${pill(l.t)}<span class="mu" style="font-size:12px">${s?`<b class="amb">${rv?'Review':'Lesson'} ${P.i+1} of ${P.items.length}</b><span class="sdots" aria-hidden="true">${P.items.map((x,i)=>`<i class="${i<P.i?x.res===1?'ok':x.res===0?'no':'':i===P.i?'now':''}"></i>`).join('')}</span>`:`${LV[l.lv]} · ${idx+1}/${ls.length}`}</span><div class="sp"></div>
+  $('#po').innerHTML=`<div class="lv"><div class="lvh">${pill(l.t)}<span class="mu">${s?`<b class="amb">${rv?'Review':'Lesson'} ${P.i+1} of ${P.items.length}</b><span class="sdots" aria-hidden="true">${P.items.map((x,i)=>`<i class="${i<P.i?x.res===1?'ok':x.res===0?'no':'':i===P.i?'now':''}"></i>`).join('')}</span>`:`${LV[l.lv]} · ${idx+1}/${ls.length}`}</span><div class="sp"></div>
       <span class="stime" id="stime" title="Study session time">${mmss(stSec())}</span>
-      ${s?`<div class="ssn">${stepBar()}</div>`:`<button class="btn xs" data-act="open" data-v="${prev?.id||''}" ${prev?'':'disabled'}>‹ Prev</button><button class="btn xs" data-act="open" data-v="${next?.id||''}" ${next?'':'disabled'}>Next ›</button>`}
+      ${s?`<div class="ssn">${stepBar()}</div>`:`<button class="btn xs ar" data-act="open" data-v="${prev?.id||''}" aria-label="Previous lesson" ${prev?'':'disabled'}>‹<span class="wd"> Prev</span></button><button class="btn xs ar" data-act="open" data-v="${next?.id||''}" aria-label="Next lesson" ${next?'':'disabled'}><span class="wd">Next </span>›</button>`}
       <button class="btn" data-act="lclose"${s?' title="Close for now: START picks the session up again"':''}>${s?'Close':'Done'}</button></div>
     <div class="lvb">
-      <h2 tabindex="-1">${esc(l.title)}${cpI(l)} ${p.done?`<span class="pill" style="color:var(--success-text);border-color:var(--success-line);background:var(--success-soft);vertical-align:middle">✓ ${p.xp} XP</span>`:`<span class="mu" style="font-size:12px;font-weight:500">· ${XPL[l.lv]} XP (+50% first try)</span>`}</h2>
+      <h2 tabindex="-1">${esc(l.title)}${cpI(l)}${p.done?` <span class="pill" style="color:var(--success-text);border-color:var(--success-line);background:var(--success-soft);vertical-align:middle">✓ ${p.xp} XP</span>`:''}</h2>${p.done?'':`<p class="lvx">${XPL[l.lv]} XP · +50% on the first try</p>`}
       ${rv?`<div class="task rvp" id="rvp">${rvpHTML(s)}</div><details class="rvn"><summary>Lesson notes, example and video</summary>${notes}</details>`:notes}
       ${run?codeExercise(l,code):quizExercise(l,rv)}
-      <div class="lnav">${s?`<span></span><div class="ssn">${stepBar()}</div>`:`<button class="btn" data-act="open" data-v="${prev?.id||''}" ${prev?'':'disabled'}>‹ ${prev?esc(prev.title):'Start of track'}</button>
-        <button class="btn ${p.done?'go':''}" data-act="open" data-v="${next?.id||''}" ${next?'':'disabled'}>${next?esc(next.title)+' ›':'Track complete'}</button>`}</div>
-    </div></div>`;
+      ${s?'':`<div class="lnav"><button class="btn" data-act="open" data-v="${prev?.id||''}" ${prev?'':'disabled'}>‹ ${prev?esc(prev.title):'Start of track'}</button>
+        <button class="btn ${p.done?'go':''}" data-act="open" data-v="${next?.id||''}" ${next?'':'disabled'}>${next?esc(next.title)+' ›':'Track complete'}</button></div>`}
+    </div>${s?`<div class="lnav st"><div class="ssn">${stepBar()}</div></div>`:''}</div>`;
 }
 function codeExercise(l,code){
-  return`<div class="task"><b>Your task</b><br>${l.task}${l.ordered?'<br><span class="mu" style="font-size:11px">Row order matters for this one.</span>':''}</div>
+  return`<div class="task"><b>Your task</b><br>${l.task}${l.ordered?'<span class="tn">Row order matters for this one.</span>':''}</div>
     <div class="codeh"><b>${l.t==='sql'?'SQL editor':'Python editor'}</b><button class="btn xs" data-act="schema">Tables</button><button class="btn xs" data-act="reset">Reset</button></div>
     <textarea class="ed" id="ed" aria-label="${l.t==='sql'?'SQL':'Python'} editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off">${esc(code)}</textarea>
     <div class="mact"><button class="btn" data-act="run">&#9654; Run</button><button class="btn go" data-act="checkc">Check</button>
-      <button class="btn xs" data-act="hint">Hint</button><button class="btn xs" data-act="sol">Show solution</button><span class="mu" style="font-size:11px">Ctrl/⌘ + Enter to run</span></div>
+      <button class="btn xs" data-act="hint">Hint</button><button class="btn xs" data-act="sol">Show solution</button><span class="mu kb" style="font-size:11px">Ctrl/⌘ + Enter to run</span></div>
     <div id="fb"></div><div id="out"></div>`;
 }
 // in a review (rv) the answer stays hidden until you've answered again, and the practice starts blank
@@ -4414,7 +4437,7 @@ function quizExercise(l,rv){
   return`<div class="task"><b>Quiz</b><br>${l.quiz.q}</div>
     <div class="opts">${l.quiz.o.map((o,i)=>`<button class="opt${show&&i===l.quiz.a?' right':''}" data-act="ans" data-v="${i}">${String.fromCharCode(65+i)}. ${esc(o)}</button>`).join('')}</div>
     <div id="fb">${show?`<div class="fb ok">✓ ${esc(l.quiz.why)}</div>`:''}</div>
-    <div class="task" style="margin-top:22px"><b>Practice</b><br>${l.prac.task}<br><span class="mu" style="font-size:11px">Write it below (or in ${l.t==='sas'?'SAS Studio / SAS OnDemand for Academics':'Tableau Public / Desktop'}), then compare.</span></div>
+    <div class="task" style="margin-top:22px"><b>Practice</b><br>${l.prac.task}<span class="tn">Write it below (or in ${l.t==='sas'?'SAS Studio / SAS OnDemand for Academics':'Tableau Public / Desktop'}), then compare.</span></div>
     <textarea class="ed" id="ed" aria-label="Your practice attempt" spellcheck="false" autocapitalize="off" style="min-height:120px" placeholder="Your attempt…">${esc(rv?'':drafts[l.id]||'')}</textarea>
     <div class="mact"><button class="btn" data-act="reveal">Reveal model answer</button></div>
     <div id="pracSol"></div>`;
@@ -4476,7 +4499,7 @@ function rvpHTML(s){
   if(s.res===0)return`<b>Review · not yet</b><br>It comes back tomorrow, from the 1-day step. Open the notes below and read it through once more.`;
   const n=q&&!q.done?q.n:0,gap=IV[n+1]?IV[n+1]-IV[n]:0,late=q&&!q.done?diffDays(q.due,today()):0;
   return`<b>Review · ${IV[n]}-day step</b> <span class="mu">(${n+1} of ${IV.length})</span><br>You completed this ${dago(progress[l.id].date)}${late>0?`; the review has waited ${pls(late,'day')}`:''}. ${l.quiz?'Answer the quiz again from memory':'Write the task again from the starter code, then check it'}, or recall the idea and mark it yourself. The notes are folded away below for after you've tried.
-    <br><span class="mu" style="font-size:12px">Got it: ${gap?`the next review is in ${pls(gap,'day')}`:'that was the last step'}. Not yet: back tomorrow, from the 1-day step. Skip: back tomorrow, same step.</span>`;
+    <span class="tn">Got it: ${gap?`the next review is in ${pls(gap,'day')}`:'that was the last step'}. Not yet: back tomorrow, from the 1-day step. Skip: back tomorrow, same step.</span>`;
 }
 const grade=(s,r)=>{s.res=r;reviewed(s.l,r)};
 // records the step (a review's result, or how the lesson stands) and opens the next one; after the last, the session is done
@@ -4494,7 +4517,7 @@ function spi(x,i,P){
   const l=LM[x.l],p=progress[l.id]||{},q=srOf(l.id),r=x.res,past=P&&(i<P.i||P.done),cur=P&&!P.done&&i===P.i;
   const sub=x.k==='r'?past?r===1?'✓ got it':r===0?'not yet · back tomorrow':'skipped · back tomorrow':`${q&&!q.done?IV[q.n]+'-day review · ':''}completed ${dago(p.date)}${q&&!q.done&&q.due<today()?` · waiting ${pls(diffDays(q.due,today()),'day')}`:''}`
     :past?isDone(l.id)?`✓ completed${p.date===today()?` · +${p.xp} XP`:''}`:'still in progress':`${LV[l.lv]} · ${isDone(l.id)?'completed':p.att||sessions.some(s=>(s.lessons||[]).includes(l.id))?'in progress':'new to you'}`;
-  return`<div class="spi${cur?' now':past?r===1?' ok':' off':''}"><i>${i+1}</i><div class="cp-row">${window.CPG?.mini(l.id)||''}<div><span class="tag">${x.k==='r'?'Review':'Lesson'}</span>${pill(l.t)}<b>${esc(l.title)}</b>${cpI(l)}<small>${sub}${cur?' · <b class="amb">next</b>':''}</small></div></div><em>~${x.m} min</em></div>`;
+  return`<div class="spi${cur?' now':past?r===1?' ok':' off':''}"><i>${i+1}</i><div class="cp-row">${window.CPG?.mini(l.id)||''}<div><span class="tag">${x.k==='r'?'Review':'Lesson'}</span>${pill(l.t)}<b>${esc(l.title)}</b>${cpI(l)}<small>${UI.segs([...sub.split(' · '),cur&&'<b class="amb">next</b>',`<span class="spm">~${x.m} min</span>`])}</small></div></div><em>~${x.m} min</em></div>`;
 }
 // START: today's session. Under way, it picks up where you left off; done, it says how it went; else it offers a new one
 function sessionForm(fresh,P=tp()){
@@ -4516,8 +4539,8 @@ function sessionForm(fresh,P=tp()){
   openModal(`${hd}<p><b>~${Q.min} min</b> <span class="mu">· ${yours}</span></p>
     ${R.length?`<div class="lbl" style="margin:14px 0 6px">Lesson from</div><div class="chips" role="group" aria-label="Lesson from track">${TK.map(k=>`<button class="chip${k===t?' on':''}" data-act="strk" data-v="${k}" aria-pressed="${k===t}"${nextIn(k)?'':' disabled title="Track complete"'}>${TR[k].n}</button>`).join('')}</div>`:''}
     <div class="spl">${Q.items.map((x,i)=>spi(x,i)).join('')}</div>
-    <p class="mu" style="font-size:12px;line-height:1.6">${L?`${SFT?`You picked ${TR[t].n}. The rotation`:'The track you\'ve studied least recently goes next'}: ${R.map(r=>`${TR[r.t].n} (${ago(r)})`).join(' → ')}. `:'Every lesson is complete, so this session is reviews only. '}
-      ${n&&L?'The reviews go first, as a warm-up. ':''}Completed lessons come back for review 1, 3, 7 and 21 days later.${Q.due>n?` ${pls(Q.due-n,'more review')} ${Q.due-n===1?'is':'are'} due and ${Q.due-n===1?'waits':'wait'} for the next session.`:''}</p>
+    <p class="mu" style="font-size:12px;line-height:1.6">${L?`${SFT?`You picked ${TR[t].n}. The rotation`:'The track you\'ve studied least recently goes next'}: ${R.map(r=>`<span style="white-space:nowrap">${TR[r.t].n} (${ago(r)})</span>`).join(' → ')}. `:'Every lesson is complete, so this session is reviews only. '}
+      ${n&&L?'The reviews go first, as a warm-up. ':''}Completed lessons come back for review 1, 3, 7 and 21&nbsp;days later.${Q.due>n?` ${pls(Q.due-n,'more review')} ${Q.due-n===1?'is':'are'} due and ${Q.due-n===1?'waits':'wait'} for the next session.`:''}</p>
     <div class="mact"><button class="btn" data-act="close">Cancel</button><button class="btn go" data-act="sgo" data-v="new">&#9654; Begin</button></div>`);
   $('#mbox').classList.add('ssm');$('#mbox [data-act="sgo"]').focus();
 }
@@ -4531,10 +4554,12 @@ function sessionGo(isNew){
 
 /* ================= modals ================= */
 // keyboard focus moves into a dialog when it opens (onto the control it was on, when one redraws itself) and goes back to
-// what opened it when it closes: see refocus
+// what opened it when it closes: see refocus. Every sheet is the same box: another one starts at its top (it kept the last
+// one's scroll: Settings opened half way down after the lesson list), one that redraws itself stays where it was
 let MF=null;
-const openModal=(h,wide)=>{const a=document.activeElement,re=!$('#modal').classList.contains('hidden'),k=re&&a?.dataset?.act&&$('#mbox').contains(a)?[a.dataset.act,a.dataset.v]:null;if(!re)MF=a;
+const openModal=(h,wide)=>{const a=document.activeElement,re=!$('#modal').classList.contains('hidden'),k=re&&a?.dataset?.act&&$('#mbox').contains(a)?[a.dataset.act,a.dataset.v]:null,was=re?$('#mbox h3')?.textContent:null;if(!re)MF=a;
   $('#mbox').className='box'+(wide?' wide':'');$('#mbox').innerHTML=h;$('#mbox').setAttribute('aria-label',$('#mbox h3')?.textContent||'Dialog');$('#modal').classList.remove('hidden');
+  if($('#mbox h3')?.textContent!==was)$('#mbox').scrollTop=0;
   ((k&&[...$('#mbox').querySelectorAll('[data-act]')].find(e=>e.dataset.act===k[0]&&e.dataset.v===k[1]))||$('#mbox')).focus({preventScroll:true})};
 const closeModal=()=>{if($('#modal').classList.contains('hidden'))return;$('#modal').classList.add('hidden');refocus(MF)};
 // back to a control after its dialog or the lesson view closed: the same one, or one that does the same after a redraw,
@@ -4544,7 +4569,7 @@ function refocus(el){
   const t=v(el)?el:a&&[...document.querySelectorAll('[data-act]')].find(e=>e.dataset.act===a&&e.dataset.v===el.dataset.v&&v(e)&&!e.closest('#po,#modal'))||el?.closest?.('.ui-more')?.querySelector('.ui-more-btn');
   (v(t)?t:$('#barBtns [data-act=startnext]'))?.focus()}
 function catalog(only){
-  openModal(`<div class="row" style="align-items:center;margin-bottom:8px"><h3 style="margin:0;font-size:15px">All lessons</h3><button class="btn" data-act="close">Close</button></div>
+  openModal(`<div class="row ckh" style="align-items:center;margin-bottom:8px"><h3 style="margin:0;font-size:15px">All lessons</h3><button class="btn" data-act="close">Close</button></div>
     <p class="mu">🎬 = a video is pinned to that lesson.</p>
     ${TK.filter(t=>!only||t===only).map(t=>`<div style="margin-top:16px">${pill(t)} <span class="mu" style="font-size:11px">${tLessons(t).filter(l=>isDone(l.id)).length}/${tLessons(t).length} · ${TR[t].run?'runs & auto-grades in the browser':'concepts, quizzes & practice'}</span>
       ${[1,2,3,4].map(v=>`<div class="lbl" style="margin:12px 0 4px">${LV[v]}</div><div class="ltrk">${tLessons(t).filter(l=>l.lv===v).map(l=>`<button class="li${isDone(l.id)?' done':''}" data-act="open" data-v="${l.id}"><span>${isDone(l.id)?'<span class="grn">✓</span>':'○'}</span>${window.CPG?.mini(l.id)||''}<b>${esc(l.title)}${videos[l.id]?' 🎬':''}</b><span class="${isDone(l.id)?'grn':'mu'}">${isDone(l.id)?progress[l.id].xp+' XP':XPL[l.lv]+' XP'}</span></button>`).join('')}</div>`).join('')}</div>`).join('')}`,true);
@@ -4552,19 +4577,20 @@ function catalog(only){
 let RI=0;
 function rosetta(){
   const r=ROSETTA[RI],blk=(t,code)=>`<div><div class="codeh">${pill(t)}<b></b><button class="btn xs" data-act="copyr" data-v="${t}">Copy</button></div><pre tabindex="0">${esc(code)}</pre></div>`;
-  openModal(`<div class="row" style="align-items:center;margin-bottom:8px"><h3 style="margin:0;font-size:15px">Rosetta — one task, four languages</h3><button class="btn" data-act="close">Close</button></div>
+  openModal(`<div class="row ckh" style="align-items:center;margin-bottom:8px"><h3 style="margin:0;font-size:15px">Rosetta</h3><button class="btn" data-act="close">Close</button></div>
+    <p class="mu" style="margin:-4px 0 14px">One task, four languages</p>
     <div class="chips">${ROSETTA.map((x,i)=>`<button class="chip${i===RI?' on':''}" data-act="rtab" data-v="${i}">${esc(x.t)}</button>`).join('')}</div>
     <div class="rosetta">${blk('sql',r.sql)}${blk('py',r.py)}${blk('sas',r.sas)}${blk('tab',r.tab)}</div>`,true);
 }
 function schemaModal(){
   const mine=Object.keys(TBL).filter(t=>DATA.src[t]);
-  openModal(`<div class="row" style="align-items:center;margin-bottom:8px"><h3 style="margin:0;font-size:15px">Your data</h3><button class="btn" data-act="close">Close</button></div>
+  openModal(`<div class="row ckh" style="align-items:center;margin-bottom:8px"><h3 style="margin:0;font-size:15px">Your data</h3><button class="btn" data-act="close">Close</button></div>
     <p class="mu">Every lesson runs on the logs your ISIONXXX apps keep on this device${mine.length?` (${mine.length} of ${Object.keys(TBL).length} tables are yours)`:''}: a SQLite database in SQL lessons, pandas DataFrames in Python. Python also gets <b>day_export</b> (the last 14 days as nested JSON) and <b>logs</b> (every event as a text line). A table with fewer than 5 records in its app uses a sample. Reopen LEARN to pick up new entries.</p>
-    ${SCHEMA.map(([t,c])=>`<div class="codeh"><b>${t}</b></div><pre style="white-space:pre-wrap">${esc(c)}</pre>`).join('')}
+    ${SCHEMA.map(([t,from,cols,about])=>`<div class="codeh"><b>${t}</b></div><pre class="sch"><span class="mu">${UI.segs(from.map(esc))}</span>${UI.segs(cols.map(esc))}<span class="mu">${UI.dots(esc(about))}</span></pre>`).join('')}
     <p class="mu" style="margin-top:12px">Every table has a <b>day</b> column (YYYY-MM-DD): join on it to compare apps, e.g. sleep against P&amp;L.</p>`);
 }
 function dataForm(){
-  const row=(b,sm,c)=>`<div><span><b>${b}</b><small>${sm}</small></span>${c}</div>`,btns=h=>`<span class="ui-set-btns">${h}</span>`;
+  const row=(b,sm,c)=>`<div><span><b>${b}</b><small>${UI.nobr(sm)}</small></span>${c}</div>`,btns=h=>`<span class="ui-set-btns">${h}</span>`;
   openModal(`<h3>Settings</h3><div class="ui-set">
     ${row('Daily goal','Study minutes a day',`<input id="s_goal" type="number" inputmode="numeric" min="5" step="5" value="${settings.goal}" aria-label="Daily goal, minutes">`)}
     ${row('Focus chime','Minutes into a session, 0 = off',`<input id="s_focus" type="number" inputmode="numeric" min="0" step="5" value="${settings.focus}" aria-label="Focus chime, minutes">`)}
@@ -4626,8 +4652,8 @@ function review(day){
   const grp=S1.map(()=>[]),loose=[];E1.forEach(e=>{let i=-1;S1.forEach((s,j)=>{if(Date.parse(s.time)<=Date.parse(e.time))i=j});(i<0?loose:grp[i]).push(e)});
   const sub=(ids,es)=>ids.map(id=>at(id,es.filter(e=>e.lesson===id))).join('');
   const rows=S1.map((s,i)=>{const ids=[...new Set([...(s.lessons||[]),...grp[i].map(e=>e.lesson)])].filter(id=>LM[id]&&tOk(LM[id].t));
-    return `<li>${hm(s.time)} · <b>${mins(s.min)}</b>${ids.length?' · '+ids.map(id=>esc(LM[id].title)).join(', '):''}${sub(ids,grp[i])}</li>`});
-  if(loose.length){const ids=[...new Set(loose.map(e=>e.lesson))];rows.push(`<li>${S1.length?'Before my first timed session':'Untimed work'} · ${ids.map(id=>esc(LM[id].title)).join(', ')}${sub(ids,loose)}</li>`)}
+    return `<li>${UI.segs([hm(s.time),`<b>${mins(s.min)}</b>`,ids.map(id=>esc(LM[id].title)).join(', ')])}${sub(ids,grp[i])}</li>`});
+  if(loose.length){const ids=[...new Set(loose.map(e=>e.lesson))];rows.push(`<li>${UI.segs([S1.length?'Before my first timed session':'Untimed work',ids.map(id=>esc(LM[id].title)).join(', ')])}${sub(ids,loose)}</li>`)}
   out+=sec('How it unfolded',rows.length?`<ol>${rows.join('')}</ol>`:'');
   // what went well
   const good=[],look=[],before=evs.filter(e=>dayOf(e)<day),T0=new Set([...before.map(e=>LM[e.lesson].t),...ses.filter(s=>dayOf(s)<day).flatMap(s=>s.tracks||[])]);   // T0: the tracks worked on before, a lesson only read through too
@@ -4671,9 +4697,9 @@ function review(day){
 function reviewForm(day){
   const D=rvDays();if(!D.length)return toast('Nothing to review yet');
   day=D.includes(day)?day:rvDefault();const i=D.indexOf(day);
-  openModal(`<div class="rvh"><h3>Daily review · <span class="ui-nb">${pd(day).toLocaleDateString('en-US',{weekday:'short'})}, ${fdate(day)}</span></h3>
+  openModal(`<div class="rvh"><h3>${UI.rvTitle('Daily review',day)}</h3>
     <button type="button" class="btn" data-act="rvgo" data-v="${D[i-1]||''}" ${i>0?'':'disabled'} aria-label="Previous study day">&lt;</button><button type="button" class="btn" data-act="rvgo" data-v="${D[i+1]||''}" ${i<D.length-1?'':'disabled'} aria-label="Next study day">&gt;</button></div>
-    <div id="rvb">${review(day)}</div>
+    <div id="rvb">${UI.nobr(review(day))}</div>
     <div class="mact rvf"><button type="button" class="btn" data-act="rvcopy">Copy</button><button type="button" class="btn pri" data-act="close">Done</button></div>`);
   $('#mbox').classList.add('rvd');$('#mbox').scrollTop=0;
 }
