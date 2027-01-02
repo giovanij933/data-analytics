@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-vtbDO042/giDCdir93hkeyV4AKDZVdbSINpMjwkQBns=' 'sha256-IvzeWx853UU8Q/Z4VevjozPmzNAusH4xxx3tXM53onE=' https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/ https://cdn.jsdelivr.net/pyodide/v0.26.4/full/ 'wasm-unsafe-eval'; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-vtbDO042/giDCdir93hkeyV4AKDZVdbSINpMjwkQBns=' 'sha256-EcGQohxOoRvLaodaFDN8YmEud8fSfCK4TxG8hlODv48=' https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/ https://cdn.jsdelivr.net/pyodide/v0.26.4/full/ 'wasm-unsafe-eval'; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -4053,7 +4053,7 @@ function area(series,color,{tgt,max,at,run}={}){
 }
 function bars(vals,{labels,max,cols,at}={}){
   if(!vals.length||!Math.max(...vals))return'<div class="empty">No data in range</div>';
-  const W=400,H=200,p=14,mx=max||Math.max(1,...vals)*1.08,n=vals.length,slot=(W-20)/n,bw=Math.min(slot*.66,300),id='b'+uid(),Y=v=>H-p-v/mx*(H-p-14);
+  const W=400,H=200,p=labels?4:14,mx=max||Math.max(1,...vals)*1.08,n=vals.length,slot=(W-20)/n,bw=Math.min(slot*.66,300),id='b'+uid(),Y=v=>H-p-v/mx*(H-p-14);
   // with at(i), each bar gets a full-height column to click or hover, and dims unless it's the one chosen (m.off)
   const rects=vals.map((v,i)=>{const x=10+i*slot+(slot-bw)/2,y=Y(v),m=at&&at(i);
     return`<rect${m&&m.off?' class="off"':''} x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1,H-p-y).toFixed(1)}" style="fill:${cols?cols[i]:'var(--accent)'}"/>${m?`<path d="M${(10+i*slot).toFixed(1)} 0h${slot.toFixed(1)}v${H}h-${slot.toFixed(1)}z"${hit(m)}`:''}`}).join('');
